@@ -1,0 +1,142 @@
+{
+  "profile": {
+    "name": "Oink Gaming",
+    "handle": "@iniioinkk",
+    "status": "Roblox Creator • Ready to Mabar",
+    "bio": "Mabar Roblox, konten seru, dan live stream! Rangkuman semua sosial media, galeri, dan playlist favoritku di satu tempat.",
+    "avatarUrl": "https://lh3.googleusercontent.com/d/1q49e8IZAuvSRKmpA3Gh1DJYaLTPCuxzO=s0",
+    "logoUrl": "https://lh3.googleusercontent.com/d/1AQTQUsWF4sw5VZ1BZhDKrfs95CfRwhNr=s0",
+    "coverUrl": "https://lh3.googleusercontent.com/d/1G3m-fnnvcX_2knMYd17q1HZAk5wiL0zj=s0",
+    "facebookPageUrl": "https://www.facebook.com/iniioinkk",
+    "footerText": "Oink Gaming • @iniioinkk"
+  },
+  "youtube": {
+    "channelId": "UCmZHmC9J4jYqb1KsyfojmkA",
+    "fallbackVideoId": "epNS0ftId9U",
+    "channelUrl": "https://www.youtube.com/@iniioinkk"
+  },
+  "socials": [
+    {
+      "id": "roblox",
+      "platform": "roblox",
+      "name": "Roblox Profile",
+      "handle": "@iniioinkk",
+      "description": "Add Friend & Join Mabar",
+      "url": "https://www.roblox.com/users/8936339878/profile",
+      "badge": "Featured",
+      "accent": "sky",
+      "copyValue": "",
+      "enabled": true
+    },
+    {
+      "id": "saweria",
+      "platform": "saweria",
+      "name": "Saweria Support",
+      "handle": "saweria.co/oinkgaming",
+      "description": "Dukung konten & live stream",
+      "url": "https://saweria.co/oinkgaming",
+      "badge": "Support",
+      "accent": "amber",
+      "copyValue": "",
+      "enabled": true
+    },
+    {
+      "id": "youtube",
+      "platform": "youtube",
+      "name": "YouTube",
+      "handle": "@iniioinkk",
+      "description": "Gameplay & Live Streaming",
+      "url": "https://www.youtube.com/@iniioinkk",
+      "badge": "",
+      "accent": "rose",
+      "copyValue": "",
+      "enabled": true
+    },
+    {
+      "id": "tiktok",
+      "platform": "tiktok",
+      "name": "TikTok",
+      "handle": "@iniioinkk",
+      "description": "Klip Lucu & Momen Mabar",
+      "url": "https://www.tiktok.com/@iniioinkk",
+      "badge": "",
+      "accent": "cyan",
+      "copyValue": "",
+      "enabled": true
+    },
+    {
+      "id": "instagram",
+      "platform": "instagram",
+      "name": "Instagram",
+      "handle": "@iniioinkk",
+      "description": "Update & Info Jadwal",
+      "url": "https://www.instagram.com/iniioinkk",
+      "badge": "",
+      "accent": "pink",
+      "copyValue": "",
+      "enabled": true
+    },
+    {
+      "id": "facebook",
+      "platform": "facebook",
+      "name": "Facebook Page",
+      "handle": "Oink Gaming",
+      "description": "Galeri Foto & Postingan Terbaru",
+      "url": "https://www.facebook.com/iniioinkk",
+      "badge": "Page",
+      "accent": "blue",
+      "copyValue": "",
+      "enabled": true
+    },
+    {
+      "id": "discord",
+      "platform": "discord",
+      "name": "Discord",
+      "handle": "ID: 1004430604131123220",
+      "description": "Add Friend & Voice Mabar",
+      "url": "https://discord.com/users/1004430604131123220",
+      "badge": "",
+      "accent": "indigo",
+      "copyValue": "1004430604131123220",
+      "enabled": true
+    }
+  ],
+  "music": {
+    "playlistName": "Story Sore Music",
+    "subtitle": "Chill tracks buat nemenin santai & mabar sore",
+    "coverUrl": "https://lh3.googleusercontent.com/d/1G3m-fnnvcX_2knMYd17q1HZAk5wiL0zj=s0",
+    "tracks": [
+      {
+        "id": "track-1",
+        "title": "Tambahkan Lagu Pertama (Catbox.moe)",
+        "artist": "Story Sore Music",
+        "url": "",
+        "coverUrl": "",
+        "duration": "--:--"
+      }
+    ]
+  },
+  "gallery": {
+    "title": "Gallery",
+    "subtitle": "Highlight foto & momen seru dari Facebook Page",
+    "facebookPageUrl": "https://www.facebook.com/iniioinkk",
+    "items": [
+      {
+        "id": "gal-1",
+        "imageUrl": "https://lh3.googleusercontent.com/d/1G3m-fnnvcX_2knMYd17q1HZAk5wiL0zj=s0",
+        "caption": "Oink Gaming Setup & Highlight Mabar",
+        "date": "Facebook Page",
+        "postUrl": "https://www.facebook.com/iniioinkk",
+        "featured": true
+      },
+      {
+        "id": "gal-2",
+        "imageUrl": "https://lh3.googleusercontent.com/d/1q49e8IZAuvSRKmpA3Gh1DJYaLTPCuxzO=s0",
+        "caption": "Avatar Oink Gaming (@iniioinkk)",
+        "date": "Facebook Page",
+        "postUrl": "https://www.facebook.com/iniioinkk",
+        "featured": false
+      }
+    ]
+  }
+}

@@ -1,31 +1,28 @@
 <!DOCTYPE html>
-<html lang="id" class="dark">
+<html lang="id" class="dark scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-    <title>Oink Gaming (@iniioinkk) | Roblox Bio Hub</title>
-    <!-- Tailwind CSS CDN untuk tata letak presisi & cepat -->
+    <title>Oink Gaming (@iniioinkk) — Social Hub &amp; Story Sore Music</title>
+    <meta name="description" content="Rangkuman sosial media, live stream, galeri Facebook Page, dan playlist Story Sore Music dari Oink Gaming (@iniioinkk).">
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Plus Jakarta Sans & Rajdhani untuk nuansa gaming modern yang bersih -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
-    
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
     <script>
         tailwind.config = {
+            darkMode: 'class',
             theme: {
                 extend: {
                     fontFamily: {
-                        sans: ['Plus Jakarta Sans', 'sans-serif'],
-                        gaming: ['Rajdhani', 'sans-serif'],
+                        sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
+                        display: ['Space Grotesk', 'Plus Jakarta Sans', 'sans-serif'],
                     },
                     colors: {
-                        navy: {
-                            950: '#040812',
-                            900: '#060b19',
-                            800: '#0b1429',
-                            700: '#111e3d',
-                        }
+                        canvas: '#080b12',
+                        surface: '#0f1420',
+                        surfaceHover: '#141b2b',
                     }
                 }
             }
@@ -33,279 +30,139 @@
     </script>
 
     <style>
-        /* Reset Dasar & Optimalisasi GPU */
         * {
             box-sizing: border-box;
             -webkit-tap-highlight-color: transparent;
         }
 
         body {
-            background-color: #040812;
-            color: #f8fafc;
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            margin: 0;
-            padding: 0;
+            background-color: #080b12;
+            color: #f1f5f9;
+            font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
             min-height: 100vh;
-            display: flex;
-            justify-content: center;
             overflow-x: hidden;
         }
 
-        /* Ambient Glow Latar Belakang Desktop (Bersih tanpa garis sirkuit) */
-        .ambient-bg {
+        /* Subtle Dark Clean Ambient Background */
+        .ambient-glow {
             position: fixed;
             inset: 0;
-            background: 
-                radial-gradient(circle at 20% 15%, rgba(37, 99, 235, 0.14) 0%, transparent 45%),
-                radial-gradient(circle at 80% 85%, rgba(14, 165, 233, 0.12) 0%, transparent 45%);
             pointer-events: none;
             z-index: 0;
+            background:
+                radial-gradient(600px circle at 12% 8%, rgba(56, 189, 248, 0.08), transparent 60%),
+                radial-gradient(500px circle at 88% 20%, rgba(59, 130, 246, 0.07), transparent 60%),
+                radial-gradient(650px circle at 50% 95%, rgba(14, 165, 233, 0.05), transparent 65%);
         }
 
-        /* Kontainer Mobile Utama (Max-width 480px) */
-        .app-shell {
-            width: 100%;
-            max-width: 480px;
-            min-height: 100vh;
-            background-color: #060b19;
-            position: relative;
-            z-index: 10;
-            display: flex;
-            flex-direction: column;
-            box-shadow: 0 0 60px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(56, 189, 248, 0.12);
-        }
-
-        /* 1. Sticky Top Running Text / Marquee */
-        .marquee-bar {
-            position: sticky;
-            top: 0;
-            z-index: 40;
-            background: rgba(6, 11, 25, 0.85);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border-bottom: 1px solid rgba(56, 189, 248, 0.18);
-            overflow: hidden;
-            white-space: nowrap;
-            padding: 9px 0;
-        }
-
-        .marquee-track {
-            display: inline-flex;
-            align-items: center;
-            animation: marqueeLoop 20s linear infinite;
-            will-change: transform;
-        }
-
-        .marquee-bar:hover .marquee-track {
-            animation-play-state: paused;
-        }
-
-        @keyframes marqueeLoop {
-            0% { transform: translateX(0); }
-            100% { transform: translateX(-50%); }
-        }
-
-        /* 2. Hero Section dengan Background 1:1 & Overlay Gradient Halus */
-        .hero-section {
-            position: relative;
-            width: 100%;
-            min-height: 390px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            padding: 28px 20px 24px;
-            overflow: hidden;
-        }
-
-        /* Wadah Background 1:1 di dalam Hero */
-        .hero-bg-square {
-            position: absolute;
-            top: 0;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 100%;
-            aspect-ratio: 1 / 1;
-            z-index: 0;
-            pointer-events: none;
-        }
-
-        .hero-bg-square img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            object-position: center;
-            filter: brightness(0.55) saturate(1.1);
-        }
-
-        /* Gradient Hitam & Dark Blue agar menyatu mulus ke #060b19 */
-        .hero-gradient-mask {
-            position: absolute;
-            inset: 0;
-            background: 
-                radial-gradient(circle at 50% 42%, rgba(29, 78, 216, 0.22) 0%, transparent 68%),
-                linear-gradient(180deg, 
-                    rgba(6, 11, 25, 0.50) 0%, 
-                    rgba(6, 11, 25, 0.65) 50%, 
-                    rgba(6, 11, 25, 0.94) 84%, 
-                    #060b19 100%
-                );
-            z-index: 1;
-            pointer-events: none;
-        }
-
-        /* Animasi Floating Lembut pada Avatar */
-        @keyframes softFloat {
-            0%, 100% { transform: translateY(0px); }
-            50% { transform: translateY(-5px); }
-        }
-
-        .avatar-wrapper {
-            width: 120px;
-            height: 120px;
+        /* Bento Card Base */
+        .bento-card {
+            background: rgba(15, 20, 32, 0.86);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.07);
             border-radius: 24px;
-            padding: 3px;
-            background: linear-gradient(145deg, #38bdf8, #2563eb, #1d4ed8);
-            box-shadow: 0 10px 30px rgba(37, 99, 235, 0.4), 0 0 0 1px rgba(56, 189, 248, 0.25);
-            animation: softFloat 4s ease-in-out infinite;
-            flex-shrink: 0;
+            transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
-        .avatar-box {
-            width: 100%;
-            height: 100%;
-            border-radius: 21px;
-            background: linear-gradient(180deg, #101f42 0%, #081024 100%);
-            overflow: hidden;
+        .bento-card:hover {
+            border-color: rgba(255, 255, 255, 0.13);
         }
 
-        .avatar-box img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            object-position: top center; /* Align atas agar kepala karakter pas */
-            display: block;
+        /* Social Sub-Tile inside Bento */
+        .social-tile {
+            background: rgba(255, 255, 255, 0.025);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 16px;
+            transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
-        /* 3. Kartu Link Gaming Modern Dark Blue */
-        .gaming-card {
-            position: relative;
-            background: rgba(13, 23, 46, 0.85);
-            border: 1px solid rgba(56, 189, 248, 0.14);
-            border-radius: 18px;
-            transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
-                        background-color 0.22s ease,
-                        border-color 0.22s ease,
-                        box-shadow 0.22s ease;
-            overflow: hidden;
-            opacity: 0;
-            transform: translateY(14px);
-            animation: fadeUpCard 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-        }
-
-        @keyframes fadeUpCard {
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        .gaming-card:hover {
+        .social-tile:hover {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: rgba(56, 189, 248, 0.32);
             transform: translateY(-2px);
-            background: rgba(18, 32, 64, 0.95);
-            border-color: rgba(56, 189, 248, 0.42);
-            box-shadow: 0 8px 24px rgba(2, 6, 23, 0.6), 0 0 16px rgba(56, 189, 248, 0.14);
         }
 
-        .gaming-card:active {
-            transform: scale(0.98);
+        /* Custom Scrollbar */
+        .thin-scroll::-webkit-scrollbar {
+            width: 5px;
+            height: 5px;
+        }
+        .thin-scroll::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .thin-scroll::-webkit-scrollbar-thumb {
+            background: rgba(148, 163, 184, 0.22);
+            border-radius: 9999px;
+        }
+        .thin-scroll::-webkit-scrollbar-thumb:hover {
+            background: rgba(148, 163, 184, 0.4);
         }
 
-        /* Featured Roblox Card (Royal & Electric Blue) */
-        .card-roblox-featured {
-            background: linear-gradient(135deg, rgba(29, 78, 216, 0.38) 0%, rgba(14, 165, 233, 0.22) 100%);
-            border: 1px solid rgba(56, 189, 248, 0.55);
-            box-shadow: 0 8px 28px rgba(37, 99, 235, 0.25);
+        /* Range Input Clean Styling */
+        input[type="range"].clean-range {
+            -webkit-appearance: none;
+            appearance: none;
+            background: transparent;
+            cursor: pointer;
         }
-
-        .card-roblox-featured:hover {
-            border-color: #38bdf8;
-            box-shadow: 0 10px 32px rgba(56, 189, 248, 0.35);
+        input[type="range"].clean-range::-webkit-slider-runnable-track {
+            height: 5px;
+            border-radius: 9999px;
+            background: rgba(255, 255, 255, 0.1);
         }
-
-        /* Highlight Saweria Card (Harmonis Dark Blue + Gold Accent) */
-        .card-saweria-highlight {
-            background: linear-gradient(135deg, rgba(15, 29, 58, 0.95) 0%, rgba(30, 58, 138, 0.35) 100%);
-            border: 1px solid rgba(251, 191, 36, 0.42);
-            box-shadow: 0 6px 24px rgba(2, 6, 23, 0.5);
-        }
-
-        .card-saweria-highlight:hover {
-            border-color: #fbbf24;
-            box-shadow: 0 8px 28px rgba(251, 191, 36, 0.2);
-        }
-
-        /* Shimmer Halus pada Tombol Utama */
-        .shimmer-effect::after {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -120%;
-            width: 55%;
-            height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.16), transparent);
-            transform: skewX(-22deg);
-            animation: cardShimmer 4.5s infinite;
-            pointer-events: none;
-        }
-
-        @keyframes cardShimmer {
-            0%, 60% { left: -120%; }
-            100% { left: 180%; }
-        }
-
-        /* Efek Ripple Sentuhan Ringan */
-        .ripple-circle {
-            position: absolute;
+        input[type="range"].clean-range::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 13px;
+            height: 13px;
             border-radius: 50%;
-            transform: scale(0);
-            animation: rippleExpand 0.5s ease-out;
-            background: rgba(56, 189, 248, 0.25);
-            pointer-events: none;
+            background: #38bdf8;
+            margin-top: -4px;
+            box-shadow: 0 0 10px rgba(56, 189, 248, 0.6);
+            transition: transform 0.15s ease;
+        }
+        input[type="range"].clean-range:hover::-webkit-slider-thumb {
+            transform: scale(1.18);
         }
 
-        @keyframes rippleExpand {
-            to {
-                transform: scale(4);
-                opacity: 0;
-            }
+        /* Equalizer Animation */
+        @keyframes eqBar {
+            0%, 100% { height: 25%; }
+            50% { height: 100%; }
+        }
+        .eq-bar {
+            width: 3px;
+            border-radius: 99px;
+            background-color: #38bdf8;
+            animation: eqBar 0.85s ease-in-out infinite;
+        }
+        .eq-bar:nth-child(2) { animation-delay: 0.2s; }
+        .eq-bar:nth-child(3) { animation-delay: 0.4s; }
+        .eq-paused .eq-bar {
+            animation-play-state: paused;
+            height: 30% !important;
         }
 
-        /* Toast Notifikasi Copy ID */
-        #copyToast {
-            transition: opacity 0.25s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+        /* Subtle Entrance */
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-up {
+            animation: fadeUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
         }
 
-        /* 4. Kartu Embed YouTube Live / Stream Terakhir */
-        .yt-stream-card {
-            background: linear-gradient(180deg, rgba(13, 25, 52, 0.92) 0%, rgba(8, 15, 34, 0.96) 100%);
-            border: 1px solid rgba(56, 189, 248, 0.28);
-            border-radius: 20px;
-            box-shadow: 0 10px 30px rgba(2, 6, 23, 0.65), 0 0 20px rgba(37, 99, 235, 0.12);
-            overflow: hidden;
-            opacity: 0;
-            transform: translateY(14px);
-            animation: fadeUpCard 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-        }
-
+        /* YouTube 16:9 container */
         .yt-aspect-box {
             position: relative;
             width: 100%;
             aspect-ratio: 16 / 9;
-            background-color: #040812;
+            background: #060910;
+            border-radius: 16px;
             overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.06);
         }
-
         .yt-aspect-box iframe {
             position: absolute;
             inset: 0;
@@ -315,514 +172,992 @@
         }
     </style>
 </head>
-<body>
+<body class="antialiased selection:bg-sky-500/30 selection:text-sky-100">
 
-    <!-- Cahaya Latar Belakang Ambient -->
-    <div class="ambient-bg"></div>
+    <div class="ambient-glow"></div>
 
-    <!-- Kontainer Mobile Utama -->
-    <main class="app-shell">
+    <!-- Preview Mode Banner (only shown when opened via ?preview=1 from Admin) -->
+    <div id="previewBanner" class="hidden relative z-40 bg-sky-500/15 border-b border-sky-400/30 text-sky-200 text-xs font-medium py-2 px-4 text-center">
+        Mode Preview Draft Admin — Perubahan belum dipublish ke GitHub.
+        <a href="./admin/" class="underline font-semibold ml-2 hover:text-white">Kembali ke Admin</a>
+    </div>
 
-        <!-- 1. STICKY TOP RUNNING TEXT / MARQUEE -->
-        <div class="marquee-bar select-none" aria-label="Running Text Pengumuman">
-            <div class="marquee-track font-gaming text-xs font-bold tracking-widest text-sky-300 uppercase">
-                <span class="mx-4">🎮 WELCOME TO OINK GAMING HUB</span>
-                <span class="text-blue-500">•</span>
-                <span class="mx-4 text-white">ROBLOX PLAYER &amp; CONTENT CREATOR</span>
-                <span class="text-blue-500">•</span>
-                <span class="mx-4 text-amber-300">SUPPORT STREAM VIA SAWERIA</span>
-                <span class="text-blue-500">•</span>
-                <span class="mx-4 text-sky-300">MABAR &amp; KONTEN SERU SETIAP HARI</span>
-                <!-- Duplikasi untuk looping tanpa jeda -->
-                <span class="mx-4">🎮 WELCOME TO OINK GAMING HUB</span>
-                <span class="text-blue-500">•</span>
-                <span class="mx-4 text-white">ROBLOX PLAYER &amp; CONTENT CREATOR</span>
-                <span class="text-blue-500">•</span>
-                <span class="mx-4 text-amber-300">SUPPORT STREAM VIA SAWERIA</span>
-                <span class="text-blue-500">•</span>
-                <span class="mx-4 text-sky-300">MABAR &amp; KONTEN SERU SETIAP HARI</span>
+    <!-- Top Minimal Sticky Navbar -->
+    <header class="sticky top-0 z-30 border-b border-white/[0.06] bg-canvas/80 backdrop-blur-xl">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+            <a href="#overview" class="flex items-center gap-2.5 group min-w-0">
+                <img id="navAvatar" src="https://lh3.googleusercontent.com/d/1q49e8IZAuvSRKmpA3Gh1DJYaLTPCuxzO=s0" alt="Oink Gaming" class="w-8 h-8 rounded-xl object-cover object-top border border-white/10 bg-surface shrink-0">
+                <div class="flex flex-col leading-tight min-w-0">
+                    <span id="navName" class="font-display text-sm font-bold text-white tracking-tight truncate">Oink Gaming</span>
+                    <span id="navHandle" class="text-[11px] text-slate-400 truncate">@iniioinkk</span>
+                </div>
+            </a>
+
+            <nav class="hidden md:flex items-center gap-1 p-1 rounded-full bg-white/[0.03] border border-white/[0.06]" aria-label="Navigasi Utama">
+                <a href="#overview" class="px-3.5 py-1.5 rounded-full text-xs font-medium text-slate-300 hover:text-white hover:bg-white/[0.06] transition">Overview</a>
+                <a href="#socials" class="px-3.5 py-1.5 rounded-full text-xs font-medium text-slate-300 hover:text-white hover:bg-white/[0.06] transition">Sosial Media</a>
+                <a href="#music" class="px-3.5 py-1.5 rounded-full text-xs font-medium text-slate-300 hover:text-white hover:bg-white/[0.06] transition">Story Sore Music</a>
+                <a href="#gallery" class="px-3.5 py-1.5 rounded-full text-xs font-medium text-slate-300 hover:text-white hover:bg-white/[0.06] transition">Gallery</a>
+            </nav>
+
+            <div class="flex items-center gap-2 shrink-0">
+                <a id="navFbBtn" href="https://www.facebook.com/iniioinkk" target="_blank" rel="noopener noreferrer"
+                   class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.08] text-xs font-medium text-slate-200 transition">
+                    <svg class="w-3.5 h-3.5 text-sky-400" fill="currentColor" viewBox="0 0 24 24"><path d="M22.675 0h-21.35C.597 0 0 .597 0 1.326v21.348C0 23.403.597 24 1.326 24H12.82v-9.294H9.692v-3.622h3.128V8.413c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12V24h6.116c.73 0 1.323-.597 1.323-1.326V1.326C24 .597 23.403 0 22.675 0z"/></svg>
+                    <span>Facebook</span>
+                </a>
+                <a href="./admin/" title="Admin Dashboard"
+                   class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/[0.04] hover:bg-sky-500/15 border border-white/[0.08] hover:border-sky-400/35 text-xs font-medium text-slate-300 hover:text-sky-300 transition">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                    </svg>
+                    <span>Admin</span>
+                </a>
             </div>
         </div>
+    </header>
 
-        <!-- 2. HERO SECTION RAPI & SIMETRIS -->
-        <header class="hero-section">
-            <!-- Background Profil 1:1 yang Diredupkan -->
-            <div class="hero-bg-square">
-                <img src="https://lh3.googleusercontent.com/d/1G3m-fnnvcX_2knMYd17q1HZAk5wiL0zj=s0" 
-                     alt="Background Profil Oink Gaming"
-                     loading="eager"
-                     decoding="async"
-                     onerror="this.style.display='none'">
-            </div>
-            <!-- Overlay Gradient Hitam / Dark Blue Halus -->
-            <div class="hero-gradient-mask"></div>
+    <!-- Main Responsive Bento Grid Container -->
+    <main id="overview" class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-10">
 
-            <!-- Susunan Vertikal Simetris (Flex Column) -->
-            <div class="relative z-10 w-full flex flex-col items-center text-center gap-3.5">
-                
-                <!-- a. Logo Kustom di Bagian Atas -->
-                <img src="https://lh3.googleusercontent.com/d/1AQTQUsWF4sw5VZ1BZhDKrfs95CfRwhNr=s0" 
-                     alt="Logo Oink Gaming" 
-                     loading="eager" 
-                     decoding="async"
-                     class="max-h-11 w-auto object-contain drop-shadow-[0_4px_14px_rgba(37,99,235,0.5)]"
-                     onerror="this.style.display='none'">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5">
 
-                <!-- b. Foto Profil PNG 1:1 (120x120px, Align Atas) -->
-                <div class="avatar-wrapper mt-1">
-                    <div class="avatar-box">
-                        <img src="https://lh3.googleusercontent.com/d/1q49e8IZAuvSRKmpA3Gh1DJYaLTPCuxzO=s0" 
-                             alt="Avatar Oink Gaming" 
-                             loading="eager" 
-                             decoding="async"
-                             onerror="this.src='https://placehold.co/240x240/0b1429/38bdf8?text=OINK'">
-                    </div>
+            <!-- BENTO 1: HERO PROFILE CARD (5 cols) -->
+            <section class="bento-card lg:col-span-5 relative overflow-hidden flex flex-col justify-between animate-fade-up">
+                <!-- Subtle Cover Backdrop -->
+                <div class="relative h-32 sm:h-36 w-full overflow-hidden">
+                    <img id="heroCover" src="https://lh3.googleusercontent.com/d/1G3m-fnnvcX_2knMYd17q1HZAk5wiL0zj=s0" alt="Cover"
+                         class="w-full h-full object-cover opacity-55 scale-105" onerror="this.style.display='none'">
+                    <div class="absolute inset-0 bg-gradient-to-b from-canvas/20 via-surface/60 to-surface"></div>
+                    <!-- Custom Logo Top-Right -->
+                    <img id="heroLogo" src="https://lh3.googleusercontent.com/d/1AQTQUsWF4sw5VZ1BZhDKrfs95CfRwhNr=s0" alt="Logo"
+                         class="absolute top-4 right-4 max-h-8 w-auto object-contain opacity-90 drop-shadow" onerror="this.style.display='none'">
                 </div>
 
-                <!-- c. Nama, Handle & Badge Status Gaming -->
-                <div class="flex flex-col items-center gap-1.5 mt-0.5">
-                    <h1 class="font-gaming text-3xl font-bold tracking-wide text-white leading-none drop-shadow">
-                        OINK GAMING
-                    </h1>
-                    <p class="text-sm font-semibold text-sky-400 tracking-wide">
-                        @iniioinkk
-                    </p>
+                <!-- Profile Content -->
+                <div class="px-6 pb-6 -mt-12 relative z-10 flex-1 flex flex-col justify-between gap-5">
+                    <div>
+                        <div class="flex items-end justify-between gap-3">
+                            <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl p-[2px] bg-gradient-to-br from-sky-400/70 via-blue-500/40 to-white/10 shadow-xl shrink-0">
+                                <div class="w-full h-full rounded-[14px] overflow-hidden bg-canvas">
+                                    <img id="heroAvatar" src="https://lh3.googleusercontent.com/d/1q49e8IZAuvSRKmpA3Gh1DJYaLTPCuxzO=s0" alt="Avatar"
+                                         class="w-full h-full object-cover object-top"
+                                         onerror="this.src='https://placehold.co/200x200/0f1420/38bdf8?text=OINK'">
+                                </div>
+                            </div>
 
-                    <!-- Badge Status Roblox -->
-                    <div class="mt-1 inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-blue-950/80 border border-sky-400/35 backdrop-blur-md shadow-sm">
-                        <span class="relative flex h-2 w-2">
-                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-sky-400 opacity-75"></span>
-                            <span class="relative inline-flex rounded-full h-2 w-2 bg-sky-400"></span>
-                        </span>
-                        <span class="font-gaming text-xs font-bold tracking-wider text-sky-200 uppercase">
-                            Roblox Creator • Ready to Mabar
-                        </span>
+                            <!-- Status Pill -->
+                            <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/[0.04] border border-white/[0.08] mb-1">
+                                <span class="relative flex h-2 w-2 shrink-0">
+                                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                                    <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-400"></span>
+                                </span>
+                                <span id="heroStatus" class="text-[11px] font-medium text-slate-200 truncate max-w-[190px]">Roblox Creator • Ready to Mabar</span>
+                            </div>
+                        </div>
+
+                        <div class="mt-4">
+                            <h1 id="heroName" class="font-display text-2xl sm:text-3xl font-bold text-white tracking-tight">Oink Gaming</h1>
+                            <p id="heroHandle" class="text-sm font-medium text-sky-400 mt-0.5">@iniioinkk</p>
+                        </div>
+
+                        <p id="heroBio" class="mt-3 text-sm text-slate-400 leading-relaxed">
+                            Mabar Roblox, konten seru, dan live stream! Rangkuman semua sosial media, galeri, dan playlist favoritku di satu tempat.
+                        </p>
+                    </div>
+
+                    <!-- Primary Quick Actions -->
+                    <div id="heroQuickActions" class="grid grid-cols-2 gap-2.5 pt-2 border-t border-white/[0.06]">
+                        <!-- Populated dynamically -->
                     </div>
                 </div>
+            </section>
 
-                <!-- Deskripsi Singkat -->
-                <p class="text-slate-300 text-xs sm:text-sm max-w-[320px] leading-relaxed mt-0.5">
-                    Mabar Roblox, konten seru, dan live stream! Yuk gabung komunitas dan ikuti semua sosial mediaku di bawah.
-                </p>
-            </div>
-        </header>
-
-        <!-- 3. DAFTAR TOMBOL LINK GAMING -->
-        <section class="px-4 pb-8 flex-1 flex flex-col gap-3" aria-label="Daftar Tautan Utama">
-
-            <!-- EMBED YOUTUBE LIVE / LATEST STREAM (Tepat di atas Roblox Profile) -->
-            <div style="animation-delay: 0.02s;" class="yt-stream-card mb-0.5">
-                <!-- Header Status Stream -->
-                <div class="px-3.5 py-2.5 flex items-center justify-between gap-2 border-b border-sky-500/15 bg-navy-950/60">
-                    <div class="flex items-center gap-2 min-w-0">
+            <!-- BENTO 2: YOUTUBE STREAM / LATEST VIDEO CARD (7 cols) -->
+            <section class="bento-card lg:col-span-7 p-5 sm:p-6 flex flex-col justify-between gap-4 animate-fade-up" style="animation-delay: 0.05s;">
+                <div class="flex items-center justify-between gap-3">
+                    <div class="flex items-center gap-2.5 min-w-0">
                         <span id="ytLiveDot" class="relative flex h-2.5 w-2.5 shrink-0">
                             <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-rose-500 opacity-75"></span>
                             <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-rose-500"></span>
                         </span>
-                        <span id="ytStatusLabel" class="font-gaming text-xs font-bold tracking-wider text-white uppercase truncate">
-                            LIVE / STREAM TERAKHIR
-                        </span>
+                        <div class="min-w-0">
+                            <h2 id="ytStatusLabel" class="font-display text-sm sm:text-base font-semibold text-white truncate">Live / Stream Terakhir</h2>
+                            <p id="ytSubLabel" class="text-xs text-slate-400 truncate">YouTube @iniioinkk</p>
+                        </div>
                     </div>
-                    <a href="https://www.youtube.com/@iniioinkk/streams" 
-                       target="_blank" 
-                       rel="noopener noreferrer"
-                       class="font-gaming text-[11px] font-bold tracking-wider text-sky-400 hover:text-sky-300 uppercase flex items-center gap-1 shrink-0 transition-colors">
-                        <span>BUKA CHANNEL</span>
-                        <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    <a id="ytChannelBtn" href="https://www.youtube.com/@iniioinkk/streams" target="_blank" rel="noopener noreferrer"
+                       class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.08] text-xs font-medium text-slate-200 transition shrink-0">
+                        <span>Buka Channel</span>
+                        <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
                         </svg>
                     </a>
                 </div>
 
-                <!-- Container Video 16:9 Responsif -->
                 <div id="ytPlayerWrapper" class="yt-aspect-box">
-                    <!-- Placeholder Facade Ringan saat Inisialisasi / Jika Channel ID Belum Diisi -->
-                    <div id="ytFallbackState" class="absolute inset-0 flex flex-col items-center justify-center p-5 text-center bg-gradient-to-br from-navy-900 via-navy-800 to-blue-950">
-                        <div class="w-12 h-12 rounded-2xl bg-rose-500/15 border border-rose-400/35 flex items-center justify-center text-rose-400 mb-2.5 shadow-lg">
-                            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor">
-                                <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+                    <div class="absolute inset-0 flex flex-col items-center justify-center p-6 text-center bg-canvas">
+                        <div class="w-12 h-12 rounded-2xl bg-rose-500/10 border border-rose-500/25 flex items-center justify-center text-rose-400 mb-3">
+                            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                        </div>
+                        <p class="text-sm font-semibold text-white">Memuat stream terbaru...</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- BENTO 3: MUSIC PLAYER — STORY SORE MUSIC (5 cols) -->
+            <section id="music" class="bento-card lg:col-span-5 p-5 sm:p-6 flex flex-col gap-4 animate-fade-up scroll-mt-20" style="animation-delay: 0.1s;">
+                <!-- Playlist Header -->
+                <div class="flex items-center justify-between gap-3">
+                    <div class="flex items-center gap-2.5 min-w-0">
+                        <div class="w-9 h-9 rounded-xl bg-sky-500/15 border border-sky-400/25 flex items-center justify-center text-sky-400 shrink-0">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3"/>
                             </svg>
                         </div>
-                        <p id="ytStreamTitle" class="font-gaming text-sm font-bold text-white tracking-wide line-clamp-1">
-                            @iniioinkk • Roblox Live &amp; Replay
-                        </p>
-                        <p class="text-[11px] text-slate-300 mt-1 max-w-[260px]">
-                            Tonton siaran langsung atau rekaman mabar terakhir langsung di YouTube!
-                        </p>
-                        <a href="https://www.youtube.com/@iniioinkk/live" 
-                           target="_blank" 
-                           rel="noopener noreferrer"
-                           class="mt-3 px-4 py-1.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-navy-950 font-gaming text-xs font-bold tracking-wider uppercase shadow-md transition-all active:scale-95">
-                            ▶ TONTON LIVE / REPLAY
-                        </a>
-                    </div>
-                </div>
-            </div>
-
-            <!-- FEATURED CARD 1: ROBLOX PROFILE -->
-            <a href="https://www.roblox.com/users/8936339878/profile" 
-               target="_blank" 
-               rel="noopener noreferrer"
-               style="animation-delay: 0.05s;"
-               class="gaming-card card-roblox-featured shimmer-effect p-4 flex items-center justify-between gap-3 group">
-                <div class="flex items-center gap-3.5 min-w-0">
-                    <div class="w-12 h-12 rounded-2xl bg-sky-400/15 border border-sky-300/40 flex items-center justify-center text-sky-300 shrink-0 group-hover:scale-105 transition-transform">
-                        <!-- Ikon Roblox -->
-                        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor">
-                            <path d="M5.164 0L.16 18.928L18.836 24L23.84 5.072L5.164 0ZM14.023 15.208L8.792 13.785L10.215 8.554L15.446 9.977L14.023 15.208Z"/>
-                        </svg>
-                    </div>
-                    <div class="min-w-0">
-                        <div class="flex items-center gap-2">
-                            <h2 class="font-gaming text-lg font-bold text-white tracking-wide truncate">ROBLOX PROFILE</h2>
+                        <div class="min-w-0">
+                            <h2 id="playlistTitle" class="font-display text-base font-bold text-white truncate">Story Sore Music</h2>
+                            <p id="playlistSubtitle" class="text-xs text-slate-400 truncate">Chill tracks buat nemenin santai &amp; mabar sore</p>
                         </div>
-                        <span class="inline-block mt-0.5 px-2.5 py-0.5 rounded-md bg-sky-400 text-navy-950 font-gaming text-[11px] font-bold tracking-wider uppercase">
-                            ADD FRIEND / JOIN GAME
-                        </span>
+                    </div>
+                    <span id="trackCountBadge" class="px-2.5 py-1 rounded-full bg-white/[0.04] border border-white/[0.08] text-[11px] font-medium text-slate-300 shrink-0">0 Lagu</span>
+                </div>
+
+                <!-- Now Playing Box -->
+                <div class="p-4 rounded-2xl bg-white/[0.025] border border-white/[0.06] flex flex-col gap-3.5">
+                    <div class="flex items-center gap-3.5">
+                        <div class="relative w-14 h-14 rounded-xl overflow-hidden bg-canvas border border-white/10 shrink-0">
+                            <img id="playerCover" src="https://lh3.googleusercontent.com/d/1G3m-fnnvcX_2knMYd17q1HZAk5wiL0zj=s0" alt="Cover"
+                                 class="w-full h-full object-cover" onerror="this.src='https://placehold.co/120x120/0f1420/38bdf8?text=♪'">
+                            <div id="playerEq" class="eq-paused absolute inset-0 bg-canvas/55 flex items-end justify-center gap-1 pb-2.5 opacity-0 transition-opacity">
+                                <span class="eq-bar"></span>
+                                <span class="eq-bar"></span>
+                                <span class="eq-bar"></span>
+                            </div>
+                        </div>
+                        <div class="min-w-0 flex-1">
+                            <p id="nowPlayingTitle" class="text-sm font-semibold text-white truncate">Belum ada lagu</p>
+                            <p id="nowPlayingArtist" class="text-xs text-slate-400 truncate mt-0.5">Story Sore Music</p>
+                        </div>
+                    </div>
+
+                    <!-- Seek Bar -->
+                    <div class="flex flex-col gap-1.5">
+                        <input id="seekBar" type="range" min="0" max="100" value="0" step="0.1" aria-label="Posisi lagu" class="clean-range w-full">
+                        <div class="flex items-center justify-between text-[11px] font-mono text-slate-400">
+                            <span id="timeCurrent">0:00</span>
+                            <span id="timeTotal">0:00</span>
+                        </div>
+                    </div>
+
+                    <!-- Controls -->
+                    <div class="flex items-center justify-between gap-2">
+                        <button id="btnShuffle" type="button" title="Shuffle" class="p-2 rounded-xl text-slate-400 hover:text-white hover:bg-white/[0.06] transition">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/>
+                            </svg>
+                        </button>
+
+                        <div class="flex items-center gap-2">
+                            <button id="btnPrev" type="button" title="Sebelumnya" class="p-2 rounded-xl text-slate-300 hover:text-white hover:bg-white/[0.06] transition">
+                                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg>
+                            </button>
+
+                            <button id="btnPlayPause" type="button" title="Putar / Jeda" class="w-11 h-11 rounded-full bg-white text-canvas hover:bg-sky-300 flex items-center justify-center shadow-lg transition active:scale-95">
+                                <svg id="iconPlay" class="w-5 h-5 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                                <svg id="iconPause" class="w-5 h-5 hidden" fill="currentColor" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+                            </button>
+
+                            <button id="btnNext" type="button" title="Berikutnya" class="p-2 rounded-xl text-slate-300 hover:text-white hover:bg-white/[0.06] transition">
+                                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg>
+                            </button>
+                        </div>
+
+                        <button id="btnRepeat" type="button" title="Ulangi" class="p-2 rounded-xl text-slate-400 hover:text-white hover:bg-white/[0.06] transition">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M17 1l4 4-4 4M3 11V9a4 4 0 014-4h14M7 23l-4-4 4-4M21 13v2a4 4 0 01-4 4H3"/>
+                            </svg>
+                        </button>
+                    </div>
+
+                    <!-- Volume Row -->
+                    <div class="flex items-center gap-2.5 pt-2 border-t border-white/[0.05]">
+                        <button id="btnMute" type="button" title="Mute / Unmute" class="text-slate-400 hover:text-white transition">
+                            <svg id="iconVolOn" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5zM15.54 8.46a5 5 0 010 7.07M19.07 4.93a10 10 0 010 14.14"/>
+                            </svg>
+                            <svg id="iconVolOff" class="w-4 h-4 hidden text-rose-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5zM23 9l-6 6M17 9l6 6"/>
+                            </svg>
+                        </button>
+                        <input id="volumeBar" type="range" min="0" max="1" step="0.02" value="0.8" aria-label="Volume" class="clean-range flex-1">
                     </div>
                 </div>
-                <div class="w-9 h-9 rounded-xl bg-sky-400/15 text-sky-300 flex items-center justify-center shrink-0 group-hover:translate-x-1 transition-transform">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
-                    </svg>
-                </div>
-            </a>
 
-            <!-- HIGHLIGHT CARD 2: SAWERIA -->
-            <a href="https://saweria.co/oinkgaming" 
-               target="_blank" 
-               rel="noopener noreferrer"
-               style="animation-delay: 0.12s;"
-               class="gaming-card card-saweria-highlight shimmer-effect p-4 flex items-center justify-between gap-3 group">
-                <div class="flex items-center gap-3.5 min-w-0">
-                    <div class="w-12 h-12 rounded-2xl bg-amber-400/15 border border-amber-300/40 flex items-center justify-center text-amber-300 shrink-0 group-hover:scale-105 transition-transform">
-                        <!-- Ikon Donasi / Support -->
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                <!-- Scrollable Playlist Tracklist -->
+                <div class="flex flex-col gap-1.5 flex-1 min-h-0">
+                    <div class="flex items-center justify-between px-1">
+                        <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Daftar Lagu</span>
+                        <span class="text-[11px] text-slate-500">Catbox Audio</span>
+                    </div>
+                    <div id="playlistContainer" class="thin-scroll flex flex-col gap-1.5 max-h-[210px] overflow-y-auto pr-1">
+                        <!-- Tracks populated dynamically -->
+                    </div>
+                </div>
+
+                <audio id="audioEngine" preload="metadata" crossorigin="anonymous"></audio>
+            </section>
+
+            <!-- BENTO 4: SOCIAL MEDIA HUB SUMMARY (7 cols) -->
+            <section id="socials" class="bento-card lg:col-span-7 p-5 sm:p-6 flex flex-col gap-4 animate-fade-up scroll-mt-20" style="animation-delay: 0.14s;">
+                <div class="flex items-center justify-between gap-3">
+                    <div>
+                        <h2 class="font-display text-base sm:text-lg font-bold text-white">Social Media Hub</h2>
+                        <p class="text-xs text-slate-400 mt-0.5">Semua akun resmi, komunitas, dan dukungan dalam satu tempat</p>
+                    </div>
+                    <span id="socialCountBadge" class="px-2.5 py-1 rounded-full bg-white/[0.04] border border-white/[0.08] text-[11px] font-medium text-slate-300 shrink-0">0 Akun</span>
+                </div>
+
+                <div id="socialsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3 flex-1 content-start">
+                    <!-- Social cards populated dynamically -->
+                </div>
+            </section>
+
+            <!-- BENTO 5: GALLERY (FROM FACEBOOK PAGE) (12 cols) -->
+            <section id="gallery" class="bento-card lg:col-span-12 p-5 sm:p-6 flex flex-col gap-5 animate-fade-up scroll-mt-20" style="animation-delay: 0.18s;">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div>
+                        <div class="flex items-center gap-2.5">
+                            <h2 id="galleryTitle" class="font-display text-base sm:text-lg font-bold text-white">Gallery</h2>
+                            <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-blue-500/10 border border-blue-400/25 text-[11px] font-medium text-blue-300">
+                                <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 24 24"><path d="M22.675 0h-21.35C.597 0 0 .597 0 1.326v21.348C0 23.403.597 24 1.326 24H12.82v-9.294H9.692v-3.622h3.128V8.413c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12V24h6.116c.73 0 1.323-.597 1.323-1.326V1.326C24 .597 23.403 0 22.675 0z"/></svg>
+                                Facebook Page
+                            </span>
+                        </div>
+                        <p id="gallerySubtitle" class="text-xs text-slate-400 mt-1">Highlight foto &amp; momen seru dari Facebook Page</p>
+                    </div>
+
+                    <a id="galleryFbLink" href="https://www.facebook.com/iniioinkk" target="_blank" rel="noopener noreferrer"
+                       class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-white/[0.04] hover:bg-blue-500/15 border border-white/[0.08] hover:border-blue-400/35 text-xs font-medium text-slate-200 hover:text-blue-200 transition self-start sm:self-auto">
+                        <span>Lihat Semua di Facebook Page</span>
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
                         </svg>
-                    </div>
-                    <div class="min-w-0">
-                        <h2 class="font-gaming text-lg font-bold text-amber-300 tracking-wide truncate">SAWERIA SUPPORT</h2>
-                        <p class="text-xs text-slate-300 font-medium truncate">Dukung konten &amp; live stream Oink Gaming</p>
-                    </div>
+                    </a>
                 </div>
-                <div class="w-9 h-9 rounded-xl bg-amber-400/15 text-amber-300 flex items-center justify-center shrink-0 group-hover:translate-x-1 transition-transform">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
-                    </svg>
+
+                <!-- Bento Photo Grid -->
+                <div id="galleryGrid" class="grid grid-cols-2 md:grid-cols-4 gap-3.5 auto-rows-[170px] sm:auto-rows-[210px]">
+                    <!-- Photos populated dynamically -->
                 </div>
-            </a>
+            </section>
 
-            <!-- Pemisah Kategori Rapi -->
-            <div class="flex items-center gap-3 my-1.5 px-1">
-                <div class="h-px flex-1 bg-gradient-to-r from-transparent via-sky-500/30 to-transparent"></div>
-                <span class="font-gaming text-[11px] font-bold tracking-[0.18em] text-sky-400/80 uppercase">Social Media &amp; Community</span>
-                <div class="h-px flex-1 bg-gradient-to-r from-transparent via-sky-500/30 to-transparent"></div>
-            </div>
-
-            <!-- CARD 3: TIKTOK -->
-            <a href="https://www.tiktok.com/@iniioinkk" 
-               target="_blank" 
-               rel="noopener noreferrer"
-               style="animation-delay: 0.18s;"
-               class="gaming-card p-3.5 flex items-center justify-between gap-3 group">
-                <div class="flex items-center gap-3.5 min-w-0">
-                    <div class="w-11 h-11 rounded-xl bg-blue-500/15 border border-sky-400/25 flex items-center justify-center text-sky-300 shrink-0 group-hover:scale-105 transition-transform">
-                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
-                            <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
-                        </svg>
-                    </div>
-                    <div class="min-w-0">
-                        <h3 class="font-gaming text-base font-bold text-white tracking-wide">TIKTOK</h3>
-                        <p class="text-xs text-slate-400 truncate">@iniioinkk • Klip Lucu &amp; Momen Mabar</p>
-                    </div>
-                </div>
-                <span class="text-slate-400 group-hover:text-sky-300 group-hover:translate-x-1 transition-all shrink-0">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
-                    </svg>
-                </span>
-            </a>
-
-            <!-- CARD 4: YOUTUBE -->
-            <a href="https://www.youtube.com/@iniioinkk" 
-               target="_blank" 
-               rel="noopener noreferrer"
-               style="animation-delay: 0.24s;"
-               class="gaming-card p-3.5 flex items-center justify-between gap-3 group">
-                <div class="flex items-center gap-3.5 min-w-0">
-                    <div class="w-11 h-11 rounded-xl bg-blue-500/15 border border-sky-400/25 flex items-center justify-center text-sky-300 shrink-0 group-hover:scale-105 transition-transform">
-                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
-                            <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
-                        </svg>
-                    </div>
-                    <div class="min-w-0">
-                        <h3 class="font-gaming text-base font-bold text-white tracking-wide">YOUTUBE</h3>
-                        <p class="text-xs text-slate-400 truncate">@iniioinkk • Gameplay &amp; Live Streaming</p>
-                    </div>
-                </div>
-                <span class="text-slate-400 group-hover:text-sky-300 group-hover:translate-x-1 transition-all shrink-0">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
-                    </svg>
-                </span>
-            </a>
-
-            <!-- CARD 5: INSTAGRAM -->
-            <a href="https://www.instagram.com/iniioinkk" 
-               target="_blank" 
-               rel="noopener noreferrer"
-               style="animation-delay: 0.30s;"
-               class="gaming-card p-3.5 flex items-center justify-between gap-3 group">
-                <div class="flex items-center gap-3.5 min-w-0">
-                    <div class="w-11 h-11 rounded-xl bg-blue-500/15 border border-sky-400/25 flex items-center justify-center text-sky-300 shrink-0 group-hover:scale-105 transition-transform">
-                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
-                            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
-                        </svg>
-                    </div>
-                    <div class="min-w-0">
-                        <h3 class="font-gaming text-base font-bold text-white tracking-wide">INSTAGRAM</h3>
-                        <p class="text-xs text-slate-400 truncate">@iniioinkk • Update &amp; Info Jadwal</p>
-                    </div>
-                </div>
-                <span class="text-slate-400 group-hover:text-sky-300 group-hover:translate-x-1 transition-all shrink-0">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
-                    </svg>
-                </span>
-            </a>
-
-            <!-- CARD 6: DISCORD + TOMBOL COPY ID RAPI -->
-            <div style="animation-delay: 0.36s;" class="gaming-card p-3.5 flex items-center justify-between gap-2 group">
-                <a href="https://discord.com/users/1004430604131123220" 
-                   target="_blank" 
-                   rel="noopener noreferrer" 
-                   class="flex items-center gap-3.5 min-w-0 flex-1">
-                    <div class="w-11 h-11 rounded-xl bg-blue-500/15 border border-sky-400/25 flex items-center justify-center text-sky-300 shrink-0 group-hover:scale-105 transition-transform">
-                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
-                            <path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/>
-                        </svg>
-                    </div>
-                    <div class="min-w-0">
-                        <h3 class="font-gaming text-base font-bold text-white tracking-wide">DISCORD</h3>
-                        <p class="text-xs text-slate-400 truncate">Add Friend &amp; Voice Mabar</p>
-                    </div>
-                </a>
-
-                <!-- Tombol Copy ID Rapi -->
-                <button type="button"
-                        onclick="copyDiscordId(event)"
-                        aria-label="Salin Discord ID"
-                        class="px-3 py-2 rounded-xl bg-blue-600/25 hover:bg-blue-600/45 border border-sky-400/35 text-sky-300 font-gaming text-xs font-bold tracking-wider flex items-center gap-1.5 shrink-0 transition-all active:scale-95">
-                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
-                    </svg>
-                    <span>COPY ID</span>
-                </button>
-            </div>
-
-        </section>
-
-        <!-- 4. FOOTER BERSIH -->
-        <footer class="px-5 py-5 border-t border-sky-500/10 bg-navy-950/60 text-center mt-auto">
-            <p class="font-gaming text-xs font-bold tracking-widest text-sky-400/80 uppercase">
-                OINK GAMING • @INIIOINKK
-            </p>
-            <p class="text-[11px] text-slate-500 mt-1">
-                © 2026 All Rights Reserved
-            </p>
-        </footer>
-
+        </div>
     </main>
 
-    <!-- Toast Notifikasi Salin Discord ID -->
-    <div id="copyToast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-3">
-        <div class="px-4 py-2.5 rounded-full bg-navy-800/95 border border-sky-400/50 shadow-[0_8px_24px_rgba(2,6,23,0.8)] flex items-center gap-2">
-            <span class="text-sky-400 text-sm">✓</span>
-            <span class="font-gaming text-xs font-bold tracking-wider text-white uppercase">Discord ID Berhasil Disalin!</span>
+    <!-- Minimal Clean Footer -->
+    <footer class="relative z-10 border-t border-white/[0.06] mt-8">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+            <p id="footerBrand" class="font-medium text-slate-400">Oink Gaming • @iniioinkk</p>
+            <div class="flex items-center gap-4">
+                <span>© <span id="footerYear">2026</span> All Rights Reserved</span>
+                <a href="./admin/" class="text-slate-400 hover:text-sky-400 transition">Admin Panel</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Lightbox Modal for Gallery -->
+    <div id="lightboxModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-md p-4">
+        <button id="lbClose" type="button" aria-label="Tutup" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+
+        <button id="lbPrev" type="button" aria-label="Foto sebelumnya" class="absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+        </button>
+
+        <div class="max-w-4xl w-full flex flex-col items-center gap-4">
+            <div class="relative max-h-[75vh] w-full flex items-center justify-center">
+                <img id="lbImage" src="" alt="" class="max-h-[75vh] max-w-full rounded-2xl object-contain border border-white/10 shadow-2xl bg-surface">
+            </div>
+            <div class="w-full max-w-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-2 px-4 py-3 rounded-2xl bg-surface/90 border border-white/10">
+                <div class="min-w-0">
+                    <p id="lbCaption" class="text-sm font-medium text-white"></p>
+                    <p id="lbDate" class="text-xs text-slate-400 mt-0.5"></p>
+                </div>
+                <a id="lbPostLink" href="#" target="_blank" rel="noopener noreferrer" class="hidden items-center gap-1.5 px-3 py-1.5 rounded-xl bg-blue-500/15 hover:bg-blue-500/25 border border-blue-400/30 text-xs font-medium text-blue-300 shrink-0 transition">
+                    <span>Buka di Facebook</span>
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+                </a>
+            </div>
+        </div>
+
+        <button id="lbNext" type="button" aria-label="Foto berikutnya" class="absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+        </button>
+    </div>
+
+    <!-- Clean Toast Notification -->
+    <div id="toastEl" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-3 transition-all duration-200">
+        <div class="px-4 py-2.5 rounded-full bg-surface/95 border border-white/15 shadow-2xl flex items-center gap-2 text-xs font-medium text-white">
+            <span class="w-2 h-2 rounded-full bg-sky-400"></span>
+            <span id="toastText">Berhasil disalin!</span>
         </div>
     </div>
 
-    <!-- Vanilla JS Ringan (Ripple & Copy ID) -->
     <script>
-        // Efek Ripple Sentuhan pada Kartu
-        document.querySelectorAll('.gaming-card').forEach(card => {
-            card.addEventListener('pointerdown', function (e) {
-                const rect = this.getBoundingClientRect();
-                const size = Math.max(rect.width, rect.height);
-                const x = e.clientX - rect.left - size / 2;
-                const y = e.clientY - rect.top - size / 2;
-
-                const ripple = document.createElement('span');
-                ripple.style.width = ripple.style.height = `${size}px`;
-                ripple.style.left = `${x}px`;
-                ripple.style.top = `${y}px`;
-                ripple.classList.add('ripple-circle');
-
-                this.appendChild(ripple);
-                setTimeout(() => ripple.remove(), 550);
-            });
-        });
-
-        // Fungsi Salin Discord User ID
-        let toastTimer;
-        function copyDiscordId(event) {
-            event.preventDefault();
-            event.stopPropagation();
-
-            const discordId = '1004430604131123220';
-            const tempInput = document.createElement('input');
-            tempInput.value = discordId;
-            document.body.appendChild(tempInput);
-            tempInput.select();
-            tempInput.setSelectionRange(0, 99999);
-
-            try {
-                document.execCommand('copy');
-                const toast = document.getElementById('copyToast');
-                toast.classList.remove('opacity-0', 'translate-y-3');
-                toast.classList.add('opacity-100', 'translate-y-0');
-
-                clearTimeout(toastTimer);
-                toastTimer = setTimeout(() => {
-                    toast.classList.remove('opacity-100', 'translate-y-0');
-                    toast.classList.add('opacity-0', 'translate-y-3');
-                }, 2200);
-            } catch (err) {
-                console.error('Gagal menyalin ID:', err);
+        // =========================================================================
+        // FALLBACK DEFAULT DATA (dipakai jika dibuka offline via file://)
+        // =========================================================================
+        const DEFAULT_DATA = {
+            profile: {
+                name: 'Oink Gaming',
+                handle: '@iniioinkk',
+                status: 'Roblox Creator • Ready to Mabar',
+                bio: 'Mabar Roblox, konten seru, dan live stream! Rangkuman semua sosial media, galeri, dan playlist favoritku di satu tempat.',
+                avatarUrl: 'https://lh3.googleusercontent.com/d/1q49e8IZAuvSRKmpA3Gh1DJYaLTPCuxzO=s0',
+                logoUrl: 'https://lh3.googleusercontent.com/d/1AQTQUsWF4sw5VZ1BZhDKrfs95CfRwhNr=s0',
+                coverUrl: 'https://lh3.googleusercontent.com/d/1G3m-fnnvcX_2knMYd17q1HZAk5wiL0zj=s0',
+                facebookPageUrl: 'https://www.facebook.com/iniioinkk',
+                footerText: 'Oink Gaming • @iniioinkk'
+            },
+            youtube: {
+                channelId: 'UCmZHmC9J4jYqb1KsyfojmkA',
+                fallbackVideoId: 'epNS0ftId9U',
+                channelUrl: 'https://www.youtube.com/@iniioinkk'
+            },
+            socials: [
+                { id: 'roblox', platform: 'roblox', name: 'Roblox Profile', handle: '@iniioinkk', description: 'Add Friend & Join Mabar', url: 'https://www.roblox.com/users/8936339878/profile', badge: 'Featured', accent: 'sky', copyValue: '', enabled: true },
+                { id: 'saweria', platform: 'saweria', name: 'Saweria Support', handle: 'saweria.co/oinkgaming', description: 'Dukung konten & live stream', url: 'https://saweria.co/oinkgaming', badge: 'Support', accent: 'amber', copyValue: '', enabled: true },
+                { id: 'youtube', platform: 'youtube', name: 'YouTube', handle: '@iniioinkk', description: 'Gameplay & Live Streaming', url: 'https://www.youtube.com/@iniioinkk', badge: '', accent: 'rose', copyValue: '', enabled: true },
+                { id: 'tiktok', platform: 'tiktok', name: 'TikTok', handle: '@iniioinkk', description: 'Klip Lucu & Momen Mabar', url: 'https://www.tiktok.com/@iniioinkk', badge: '', accent: 'cyan', copyValue: '', enabled: true },
+                { id: 'instagram', platform: 'instagram', name: 'Instagram', handle: '@iniioinkk', description: 'Update & Info Jadwal', url: 'https://www.instagram.com/iniioinkk', badge: '', accent: 'pink', copyValue: '', enabled: true },
+                { id: 'facebook', platform: 'facebook', name: 'Facebook Page', handle: 'Oink Gaming', description: 'Galeri Foto & Postingan Terbaru', url: 'https://www.facebook.com/iniioinkk', badge: 'Page', accent: 'blue', copyValue: '', enabled: true },
+                { id: 'discord', platform: 'discord', name: 'Discord', handle: 'ID: 1004430604131123220', description: 'Add Friend & Voice Mabar', url: 'https://discord.com/users/1004430604131123220', badge: '', accent: 'indigo', copyValue: '1004430604131123220', enabled: true }
+            ],
+            music: {
+                playlistName: 'Story Sore Music',
+                subtitle: 'Chill tracks buat nemenin santai & mabar sore',
+                coverUrl: 'https://lh3.googleusercontent.com/d/1G3m-fnnvcX_2knMYd17q1HZAk5wiL0zj=s0',
+                tracks: [
+                    { id: 'track-1', title: 'Tambahkan Lagu Pertama (Catbox.moe)', artist: 'Story Sore Music', url: '', coverUrl: '', duration: '--:--' }
+                ]
+            },
+            gallery: {
+                title: 'Gallery',
+                subtitle: 'Highlight foto & momen seru dari Facebook Page',
+                facebookPageUrl: 'https://www.facebook.com/iniioinkk',
+                items: [
+                    { id: 'gal-1', imageUrl: 'https://lh3.googleusercontent.com/d/1G3m-fnnvcX_2knMYd17q1HZAk5wiL0zj=s0', caption: 'Oink Gaming Setup & Highlight Mabar', date: 'Facebook Page', postUrl: 'https://www.facebook.com/iniioinkk', featured: true },
+                    { id: 'gal-2', imageUrl: 'https://lh3.googleusercontent.com/d/1q49e8IZAuvSRKmpA3Gh1DJYaLTPCuxzO=s0', caption: 'Avatar Oink Gaming (@iniioinkk)', date: 'Facebook Page', postUrl: 'https://www.facebook.com/iniioinkk', featured: false }
+                ]
             }
+        };
 
-            document.body.removeChild(tempInput);
+        // =========================================================================
+        // HELPERS: ESCAPE, TOAST, ICONS, ACCENTS
+        // =========================================================================
+        function esc(str) {
+            return String(str ?? '').replace(/[&<>"']/g, m => ({
+                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+            })[m]);
+        }
+
+        let toastTimer;
+        function showToast(msg) {
+            const el = document.getElementById('toastEl');
+            document.getElementById('toastText').textContent = msg;
+            el.classList.remove('opacity-0', 'translate-y-3');
+            el.classList.add('opacity-100', 'translate-y-0');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                el.classList.remove('opacity-100', 'translate-y-0');
+                el.classList.add('opacity-0', 'translate-y-3');
+            }, 2400);
+        }
+
+        async function copyText(val, label = 'Teks') {
+            try {
+                if (navigator.clipboard && window.isSecureContext) {
+                    await navigator.clipboard.writeText(val);
+                } else {
+                    const tmp = document.createElement('input');
+                    tmp.value = val;
+                    document.body.appendChild(tmp);
+                    tmp.select();
+                    document.execCommand('copy');
+                    document.body.removeChild(tmp);
+                }
+                showToast(`${label} berhasil disalin!`);
+            } catch {
+                showToast('Gagal menyalin teks.');
+            }
+        }
+
+        const ACCENT_MAP = {
+            sky:     { iconBg: 'bg-sky-500/15 border-sky-400/25 text-sky-300',     badge: 'bg-sky-500/15 text-sky-300 border-sky-400/25' },
+            amber:   { iconBg: 'bg-amber-500/15 border-amber-400/25 text-amber-300', badge: 'bg-amber-500/15 text-amber-300 border-amber-400/25' },
+            rose:    { iconBg: 'bg-rose-500/15 border-rose-400/25 text-rose-300',   badge: 'bg-rose-500/15 text-rose-300 border-rose-400/25' },
+            cyan:    { iconBg: 'bg-cyan-500/15 border-cyan-400/25 text-cyan-300',   badge: 'bg-cyan-500/15 text-cyan-300 border-cyan-400/25' },
+            pink:    { iconBg: 'bg-pink-500/15 border-pink-400/25 text-pink-300',   badge: 'bg-pink-500/15 text-pink-300 border-pink-400/25' },
+            blue:    { iconBg: 'bg-blue-500/15 border-blue-400/25 text-blue-300',   badge: 'bg-blue-500/15 text-blue-300 border-blue-400/25' },
+            indigo:  { iconBg: 'bg-indigo-500/15 border-indigo-400/25 text-indigo-300', badge: 'bg-indigo-500/15 text-indigo-300 border-indigo-400/25' },
+            emerald: { iconBg: 'bg-emerald-500/15 border-emerald-400/25 text-emerald-300', badge: 'bg-emerald-500/15 text-emerald-300 border-emerald-400/25' },
+            purple:  { iconBg: 'bg-purple-500/15 border-purple-400/25 text-purple-300', badge: 'bg-purple-500/15 text-purple-300 border-purple-400/25' },
+            slate:   { iconBg: 'bg-white/10 border-white/15 text-slate-200',       badge: 'bg-white/10 text-slate-200 border-white/15' }
+        };
+
+        function getPlatformIcon(platform) {
+            const p = (platform || '').toLowerCase();
+            const icons = {
+                roblox: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M5.164 0L.16 18.928L18.836 24L23.84 5.072L5.164 0ZM14.023 15.208L8.792 13.785L10.215 8.554L15.446 9.977L14.023 15.208Z"/></svg>`,
+                saweria: `<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>`,
+                youtube: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>`,
+                tiktok: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>`,
+                instagram: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>`,
+                facebook: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M22.675 0h-21.35C.597 0 0 .597 0 1.326v21.348C0 23.403.597 24 1.326 24H12.82v-9.294H9.692v-3.622h3.128V8.413c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12V24h6.116c.73 0 1.323-.597 1.323-1.326V1.326C24 .597 23.403 0 22.675 0z"/></svg>`,
+                discord: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.37a19.79 19.79 0 00-4.885-1.515.074.074 0 00-.079.037c-.21.375-.444.865-.608 1.25a18.27 18.27 0 00-5.487 0 12.64 12.64 0 00-.617-1.25.077.077 0 00-.079-.037A19.736 19.736 0 003.677 4.37a.07.07 0 00-.032.028C.533 9.046-.32 13.58.099 18.058a.082.082 0 00.031.056c2.053 1.508 4.041 2.423 5.993 3.029a.078.078 0 00.084-.028c.462-.63.873-1.295 1.226-1.994a.076.076 0 00-.042-.106 13.107 13.107 0 01-1.872-.892.077.077 0 01-.008-.128c.126-.094.252-.192.372-.291a.074.074 0 01.078-.01c3.928 1.793 8.18 1.793 12.061 0a.074.074 0 01.079.01c.12.099.246.198.373.292a.077.077 0 01-.007.128 12.299 12.299 0 01-1.873.891.077.077 0 00-.041.107c.36.698.772 1.363 1.225 1.993a.076.076 0 00.084.029c1.961-.607 3.95-1.522 6.002-3.029a.077.077 0 00.031-.055c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 00-.031-.029zM8.02 15.331c-1.183 0-2.157-1.086-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.211 0 2.176 1.095 2.157 2.419 0 1.333-.956 2.419-2.157 2.419zm7.975 0c-1.183 0-2.157-1.086-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.211 0 2.176 1.095 2.157 2.419 0 1.333-.946 2.419-2.157 2.419z"/></svg>`,
+                twitter: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>`,
+                twitch: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M11.571 4.714h1.715v5.143H11.57zm4.715 0H18v5.143h-1.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0zm14.571 11.143l-3.428 3.428h-3.429l-3 3v-3H6.857V1.714h13.714Z"/></svg>`,
+                spotify: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.72 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg>`,
+                website: `<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"/></svg>`
+            };
+            return icons[p] || icons.website;
         }
 
         // =========================================================================
-        // KONFIGURASI YOUTUBE LIVE & STREAM TERAKHIR (@iniioinkk)
+        // RENDER PROFILE & SOCIALS
         // =========================================================================
-        // Petunjuk:
-        // 1. Tempelkan Channel ID YouTube Anda (berawalan "UC...") pada YT_CHANNEL_ID.
-        //    Cara cek: Buka YouTube Studio -> Penyesuaian -> Info Dasar, atau lihat URL channel.
-        // 2. Opsional: Isi YT_FALLBACK_VIDEO_ID dengan ID video/live terakhir (11 karakter)
-        //    jika Anda ingin menampilkan video tertentu saat tidak sedang live.
-        const YT_CONFIG = {
-            CHANNEL_ID: 'UCmZHmC9J4jYqb1KsyfojmkA',          // Contoh: 'UCxxxxxxxxxxxxxxxxxxxxxx'
-            FALLBACK_VIDEO_ID: 'epNS0ftId9U',   // Contoh: 'dQw4w9WgXcQ' (kosongkan untuk ambil otomatis dari RSS)
-            HANDLE_URL: 'https://www.youtube.com/@iniioinkk'
-        };
+        function renderProfile(data) {
+            const p = data.profile || {};
+            document.title = `${p.name || 'Oink Gaming'} (${p.handle || '@iniioinkk'}) — Social Hub`;
 
-        /**
-         * Memuat YouTube Live aktif (jika sedang live) atau fallback ke video/live terakhir
-         * secara ringan tanpa memblokir rendering halaman utama.
-         */
-        async function initYouTubeStreamEmbed() {
+            document.getElementById('navName').textContent = p.name || 'Oink Gaming';
+            document.getElementById('navHandle').textContent = p.handle || '@iniioinkk';
+            if (p.avatarUrl) {
+                document.getElementById('navAvatar').src = p.avatarUrl;
+                document.getElementById('heroAvatar').src = p.avatarUrl;
+            }
+            if (p.coverUrl) document.getElementById('heroCover').src = p.coverUrl;
+            if (p.logoUrl) {
+                document.getElementById('heroLogo').src = p.logoUrl;
+                document.getElementById('heroLogo').style.display = '';
+            } else {
+                document.getElementById('heroLogo').style.display = 'none';
+            }
+
+            document.getElementById('heroName').textContent = p.name || 'Oink Gaming';
+            document.getElementById('heroHandle').textContent = p.handle || '@iniioinkk';
+            document.getElementById('heroStatus').textContent = p.status || 'Creator';
+            document.getElementById('heroBio').textContent = p.bio || '';
+            document.getElementById('footerBrand').textContent = p.footerText || `${p.name || ''} • ${p.handle || ''}`;
+            document.getElementById('footerYear').textContent = new Date().getFullYear();
+
+            const fbUrl = p.facebookPageUrl || (data.gallery && data.gallery.facebookPageUrl) || '#';
+            document.getElementById('navFbBtn').href = fbUrl;
+
+            // Quick Actions (top 2 enabled socials)
+            const enabledSocials = (data.socials || []).filter(s => s.enabled !== false);
+            const quickEl = document.getElementById('heroQuickActions');
+            const topTwo = enabledSocials.slice(0, 2);
+            quickEl.innerHTML = topTwo.map((s, idx) => {
+                const isPrimary = idx === 0;
+                const cls = isPrimary
+                    ? 'bg-sky-500 hover:bg-sky-400 text-canvas font-semibold'
+                    : 'bg-white/[0.05] hover:bg-white/[0.1] border border-white/[0.08] text-white font-medium';
+                return `
+                    <a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer"
+                       class="flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl text-xs transition active:scale-[0.98] ${cls}">
+                        <span class="truncate">${esc(s.name)}</span>
+                        <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M7 7h10v10"/>
+                        </svg>
+                    </a>
+                `;
+            }).join('');
+        }
+
+        function renderSocials(data) {
+            const list = (data.socials || []).filter(s => s.enabled !== false);
+            document.getElementById('socialCountBadge').textContent = `${list.length} Akun`;
+            const grid = document.getElementById('socialsGrid');
+
+            if (!list.length) {
+                grid.innerHTML = `<div class="col-span-full py-10 text-center text-xs text-slate-500">Belum ada akun sosial media. Tambahkan melalui halaman Admin.</div>`;
+                return;
+            }
+
+            grid.innerHTML = list.map(s => {
+                const accent = ACCENT_MAP[s.accent] || ACCENT_MAP.sky;
+                const badgeHtml = s.badge
+                    ? `<span class="px-2 py-0.5 rounded-md border text-[10px] font-semibold uppercase tracking-wide ${accent.badge}">${esc(s.badge)}</span>`
+                    : '';
+
+                const copyBtnHtml = s.copyValue
+                    ? `<button type="button" onclick="event.preventDefault(); event.stopPropagation(); copyText('${esc(s.copyValue)}', '${esc(s.name)} ID')"
+                               class="px-2.5 py-1.5 rounded-lg bg-white/[0.05] hover:bg-sky-500/20 border border-white/10 hover:border-sky-400/40 text-[11px] font-medium text-slate-200 hover:text-sky-200 transition shrink-0">
+                           Copy ID
+                       </button>`
+                    : `<svg class="w-4 h-4 text-slate-500 group-hover:text-sky-400 group-hover:translate-x-0.5 transition shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                           <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M7 7h10v10"/>
+                       </svg>`;
+
+                return `
+                    <a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer"
+                       class="social-tile p-3.5 flex items-center justify-between gap-3 group">
+                        <div class="flex items-center gap-3 min-w-0">
+                            <div class="w-10 h-10 rounded-xl border flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform ${accent.iconBg}">
+                                ${getPlatformIcon(s.platform)}
+                            </div>
+                            <div class="min-w-0">
+                                <div class="flex items-center gap-1.5">
+                                    <h3 class="text-sm font-semibold text-white truncate">${esc(s.name)}</h3>
+                                    ${badgeHtml}
+                                </div>
+                                <p class="text-xs text-slate-400 truncate mt-0.5">${esc(s.description || s.handle)}</p>
+                            </div>
+                        </div>
+                        ${copyBtnHtml}
+                    </a>
+                `;
+            }).join('');
+        }
+
+        // =========================================================================
+        // YOUTUBE EMBED (LIVE / LATEST STREAM)
+        // =========================================================================
+        async function initYouTube(ytConfig) {
             const wrapper = document.getElementById('ytPlayerWrapper');
             const statusLabel = document.getElementById('ytStatusLabel');
-            const streamTitle = document.getElementById('ytStreamTitle');
+            const subLabel = document.getElementById('ytSubLabel');
             const liveDot = document.getElementById('ytLiveDot');
+            const channelBtn = document.getElementById('ytChannelBtn');
 
-            const channelId = YT_CONFIG.CHANNEL_ID.trim();
-            const fallbackVideoId = YT_CONFIG.FALLBACK_VIDEO_ID.trim();
+            const channelId = (ytConfig?.channelId || '').trim();
+            const fallbackVideoId = (ytConfig?.fallbackVideoId || '').trim();
+            const channelUrl = (ytConfig?.channelUrl || 'https://www.youtube.com/@iniioinkk').trim();
 
-            // Helper untuk merender iframe dengan lazy-load dan thumbnail facade
-            function renderFacadeOrIframe(embedUrl, titleText, isLive, videoIdForThumb = '') {
-                statusLabel.textContent = isLive ? '🔴 SEDANG LIVE SEKARANG' : '🎬 STREAM / VIDEO TERAKHIR';
+            channelBtn.href = channelUrl.endsWith('/streams') ? channelUrl : `${channelUrl.replace(/\/$/, '')}/streams`;
+            subLabel.textContent = channelUrl.replace(/^https?:\/\/(www\.)?/, '');
+
+            function renderVideoFacade(embedUrl, titleText, isLive, videoId) {
+                statusLabel.textContent = isLive ? 'Sedang Live Sekarang' : 'Stream / Video Terakhir';
                 if (!isLive && liveDot) {
                     liveDot.innerHTML = '<span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-sky-400"></span>';
                 }
 
-                // Jika punya videoId, tampilkan thumbnail super ringan dulu, klik baru muat iframe (0ms lag!)
-                if (videoIdForThumb) {
-                    const thumbUrl = `https://i.ytimg.com/vi/${videoIdForThumb}/hqdefault.jpg`;
+                if (videoId) {
+                    const thumb = `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`;
                     wrapper.innerHTML = `
-                        <button type="button" 
-                                aria-label="Putar Video YouTube"
+                        <button type="button" aria-label="Putar Video YouTube"
                                 class="group relative w-full h-full block text-left focus:outline-none"
                                 onclick="this.outerHTML='<iframe src=\\'${embedUrl}&autoplay=1\\' title=\\'YouTube Player\\' allow=\\'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share\\' allowfullscreen></iframe>'">
-                            <img src="${thumbUrl}" 
-                                 alt="${titleText}" 
-                                 loading="lazy"
+                            <img src="${thumb}" alt="${esc(titleText)}" loading="lazy"
                                  class="w-full h-full object-cover brightness-90 group-hover:brightness-100 group-hover:scale-[1.02] transition-all duration-300">
-                            <div class="absolute inset-0 bg-gradient-to-t from-navy-950/90 via-navy-950/25 to-transparent"></div>
+                            <div class="absolute inset-0 bg-gradient-to-t from-canvas/90 via-canvas/20 to-transparent"></div>
                             <div class="absolute inset-0 flex items-center justify-center">
-                                <div class="w-14 h-14 rounded-full bg-sky-500/95 text-navy-950 flex items-center justify-center shadow-[0_0_25px_rgba(56,189,248,0.65)] group-hover:scale-110 transition-transform">
+                                <div class="w-14 h-14 rounded-full bg-white/95 text-canvas flex items-center justify-center shadow-2xl group-hover:scale-110 group-hover:bg-sky-300 transition-all">
                                     <svg class="w-6 h-6 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
                                 </div>
                             </div>
-                            <div class="absolute bottom-2.5 left-3 right-3">
-                                <p class="font-gaming text-xs sm:text-sm font-bold text-white line-clamp-1 drop-shadow">${titleText}</p>
+                            <div class="absolute bottom-3 left-4 right-4">
+                                <p class="text-xs sm:text-sm font-semibold text-white line-clamp-1 drop-shadow">${esc(titleText)}</p>
                             </div>
                         </button>
                     `;
                     return;
                 }
 
-                // Untuk live_stream?channel=..., muat iframe lazy secara langsung
                 wrapper.innerHTML = `
-                    <iframe src="${embedUrl}" 
-                            title="${titleText}" 
-                            loading="lazy"
-                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
-                            allowfullscreen>
-                    </iframe>
+                    <iframe src="${embedUrl}" title="${esc(titleText)}" loading="lazy"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                            allowfullscreen></iframe>
                 `;
             }
 
-            // Skenario 1: Jika FALLBACK_VIDEO_ID diisi manual dan CHANNEL_ID kosong
-            if (!channelId && fallbackVideoId) {
-                renderFacadeOrIframe(
-                    `https://www.youtube-nocookie.com/embed/${fallbackVideoId}?rel=0`,
-                    'Tonton Stream Terakhir @iniioinkk',
-                    false,
-                    fallbackVideoId
-                );
-                return;
-            }
+            let latestVideoId = fallbackVideoId;
+            let latestTitle = 'Oink Gaming Stream';
 
-            // Skenario 2: Jika CHANNEL_ID tersedia, cek feed RSS terbaru terlebih dahulu
-            // untuk mengetahui video/live terakhir, lalu prioritaskan live_stream embed
             if (channelId) {
-                let latestVideoId = fallbackVideoId;
-                let latestTitle = 'Oink Gaming (@iniioinkk) Stream';
-
                 try {
                     const rssUrl = encodeURIComponent(`https://www.youtube.com/feeds/videos.xml?channel_id=${channelId}`);
                     const res = await fetch(`https://api.rss2json.com/v1/api.json?rss_url=${rssUrl}`);
                     if (res.ok) {
-                        const data = await res.json();
-                        if (data.status === 'ok' && data.items && data.items.length > 0) {
-                            const latestItem = data.items[0];
-                            latestTitle = latestItem.title || latestTitle;
-                            const match = (latestItem.link || '').match(/(?:v=|\/)([0-9A-Za-z_-]{11})/);
-                            if (match && match[1]) {
-                                latestVideoId = match[1];
-                            }
+                        const json = await res.json();
+                        if (json.status === 'ok' && json.items && json.items.length > 0) {
+                            const item = json.items[0];
+                            latestTitle = item.title || latestTitle;
+                            const match = (item.link || '').match(/(?:v=|\/)([0-9A-Za-z_-]{11})/);
+                            if (match && match[1]) latestVideoId = match[1];
                         }
                     }
-                } catch (e) {
-                    // Abaikan error jaringan RSS dan lanjut ke embed channel live
+                } catch {
+                    // fallback to configured video id
                 }
+            }
 
-                // Cek apakah judul terbaru mengindikasikan siaran langsung atau gunakan live_stream embed
-                // Catatan: YouTube live_stream?channel=ID otomatis memutar live aktif jika channel sedang LIVE.
-                // Jika sedang tidak live dan ada latestVideoId, tampilkan thumbnail stream terakhir agar tidak layar hitam/error.
-                if (latestVideoId) {
-                    renderFacadeOrIframe(
-                        `https://www.youtube-nocookie.com/embed/${latestVideoId}?rel=0`,
-                        latestTitle,
-                        false,
-                        latestVideoId
-                    );
-                } else {
-                    renderFacadeOrIframe(
-                        `https://www.youtube-nocookie.com/embed/live_stream?channel=${channelId}&rel=0`,
-                        'Oink Gaming Live Stream',
-                        true
-                    );
-                }
+            if (latestVideoId) {
+                renderVideoFacade(`https://www.youtube-nocookie.com/embed/${latestVideoId}?rel=0`, latestTitle, false, latestVideoId);
+            } else if (channelId) {
+                renderVideoFacade(`https://www.youtube-nocookie.com/embed/live_stream?channel=${channelId}&rel=0`, 'Live Stream', true, '');
             }
         }
 
-        // Jalankan inisialisasi YouTube setelah halaman utama selesai dirender
-        window.addEventListener('DOMContentLoaded', initYouTubeStreamEmbed);
+        // =========================================================================
+        // STORY SORE MUSIC PLAYER (CATBOX.MOE AUDIO ENGINE)
+        // =========================================================================
+        const playerState = {
+            tracks: [],
+            coverUrl: '',
+            currentIndex: 0,
+            isPlaying: false,
+            isShuffle: false,
+            isRepeat: false
+        };
+
+        const audio = document.getElementById('audioEngine');
+
+        function formatTime(sec) {
+            if (!isFinite(sec) || sec < 0) return '0:00';
+            const m = Math.floor(sec / 60);
+            const s = Math.floor(sec % 60);
+            return `${m}:${s < 10 ? '0' : ''}${s}`;
+        }
+
+        function initMusicPlayer(musicConfig) {
+            const m = musicConfig || {};
+            document.getElementById('playlistTitle').textContent = m.playlistName || 'Story Sore Music';
+            document.getElementById('playlistSubtitle').textContent = m.subtitle || 'Playlist santai';
+
+            playerState.tracks = Array.isArray(m.tracks) ? m.tracks : [];
+            playerState.coverUrl = m.coverUrl || '';
+            playerState.currentIndex = 0;
+
+            document.getElementById('trackCountBadge').textContent = `${playerState.tracks.length} Lagu`;
+            renderPlaylistQueue();
+
+            if (playerState.tracks.length > 0) {
+                loadTrack(0, false);
+            } else {
+                document.getElementById('nowPlayingTitle').textContent = 'Playlist masih kosong';
+                document.getElementById('nowPlayingArtist').textContent = 'Tambah lagu Catbox.moe di Admin';
+            }
+        }
+
+        function loadTrack(index, autoPlay = false) {
+            if (!playerState.tracks.length) return;
+            playerState.currentIndex = (index + playerState.tracks.length) % playerState.tracks.length;
+            const track = playerState.tracks[playerState.currentIndex];
+
+            document.getElementById('nowPlayingTitle').textContent = track.title || 'Untitled Track';
+            document.getElementById('nowPlayingArtist').textContent = track.artist || 'Story Sore Music';
+            document.getElementById('playerCover').src = track.coverUrl || playerState.coverUrl || 'https://placehold.co/120x120/0f1420/38bdf8?text=♪';
+            document.getElementById('seekBar').value = 0;
+            document.getElementById('timeCurrent').textContent = '0:00';
+            document.getElementById('timeTotal').textContent = track.duration || '0:00';
+
+            if (track.url && track.url.trim()) {
+                audio.src = track.url.trim();
+                audio.load();
+                if (autoPlay) playAudio();
+            } else {
+                audio.removeAttribute('src');
+                setPlayingUI(false);
+                if (autoPlay) {
+                    showToast('Link audio Catbox.moe belum diisi. Tambahkan di halaman Admin!');
+                }
+            }
+            renderPlaylistQueue();
+        }
+
+        function setPlayingUI(playing) {
+            playerState.isPlaying = playing;
+            document.getElementById('iconPlay').classList.toggle('hidden', playing);
+            document.getElementById('iconPause').classList.toggle('hidden', !playing);
+            const eq = document.getElementById('playerEq');
+            eq.classList.toggle('eq-paused', !playing);
+            eq.classList.toggle('opacity-100', playing);
+            eq.classList.toggle('opacity-0', !playing);
+            renderPlaylistQueue();
+        }
+
+        function playAudio() {
+            const track = playerState.tracks[playerState.currentIndex];
+            if (!track || !track.url || !track.url.trim()) {
+                showToast('Tambahkan link audio dari catbox.moe di halaman Admin!');
+                return;
+            }
+            if (!audio.src) {
+                audio.src = track.url.trim();
+            }
+            audio.play().then(() => {
+                setPlayingUI(true);
+            }).catch(() => {
+                setPlayingUI(false);
+                showToast('Gagal memutar audio. Pastikan link Catbox.moe valid (direct MP3/audio).');
+            });
+        }
+
+        function pauseAudio() {
+            audio.pause();
+            setPlayingUI(false);
+        }
+
+        function nextTrack() {
+            if (!playerState.tracks.length) return;
+            if (playerState.isShuffle && playerState.tracks.length > 1) {
+                let nextIdx = playerState.currentIndex;
+                while (nextIdx === playerState.currentIndex) {
+                    nextIdx = Math.floor(Math.random() * playerState.tracks.length);
+                }
+                loadTrack(nextIdx, true);
+            } else {
+                loadTrack(playerState.currentIndex + 1, true);
+            }
+        }
+
+        function prevTrack() {
+            if (!playerState.tracks.length) return;
+            if (audio.currentTime > 3) {
+                audio.currentTime = 0;
+            } else {
+                loadTrack(playerState.currentIndex - 1, true);
+            }
+        }
+
+        function renderPlaylistQueue() {
+            const container = document.getElementById('playlistContainer');
+            if (!playerState.tracks.length) {
+                container.innerHTML = `<div class="py-6 text-center text-xs text-slate-500">Belum ada lagu di Story Sore Music.</div>`;
+                return;
+            }
+
+            container.innerHTML = playerState.tracks.map((t, i) => {
+                const active = i === playerState.currentIndex;
+                const activeCls = active
+                    ? 'bg-sky-500/12 border-sky-400/30 text-white'
+                    : 'bg-white/[0.02] border-transparent hover:bg-white/[0.05] text-slate-300';
+                const indexDisplay = active && playerState.isPlaying
+                    ? `<span class="flex items-end gap-[2px] h-3"><span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span></span>`
+                    : `<span class="text-[11px] font-mono ${active ? 'text-sky-400' : 'text-slate-500'}">${i + 1}</span>`;
+
+                return `
+                    <button type="button" onclick="loadTrack(${i}, true)"
+                            class="w-full px-3 py-2 rounded-xl border flex items-center justify-between gap-3 text-left transition ${activeCls}">
+                        <div class="flex items-center gap-3 min-w-0">
+                            <div class="w-5 flex items-center justify-center shrink-0">${indexDisplay}</div>
+                            <div class="min-w-0">
+                                <p class="text-xs font-medium truncate ${active ? 'text-sky-200' : 'text-slate-200'}">${esc(t.title || 'Untitled')}</p>
+                                <p class="text-[11px] text-slate-400 truncate">${esc(t.artist || 'Story Sore Music')}</p>
+                            </div>
+                        </div>
+                        <span class="text-[11px] font-mono text-slate-500 shrink-0">${esc(t.duration || (t.url ? 'MP3' : 'Belum diisi'))}</span>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        // Player Event Listeners
+        document.getElementById('btnPlayPause').addEventListener('click', () => {
+            if (playerState.isPlaying) pauseAudio();
+            else playAudio();
+        });
+        document.getElementById('btnNext').addEventListener('click', nextTrack);
+        document.getElementById('btnPrev').addEventListener('click', prevTrack);
+
+        document.getElementById('btnShuffle').addEventListener('click', function () {
+            playerState.isShuffle = !playerState.isShuffle;
+            this.classList.toggle('text-sky-400', playerState.isShuffle);
+            this.classList.toggle('text-slate-400', !playerState.isShuffle);
+            showToast(playerState.isShuffle ? 'Shuffle aktif' : 'Shuffle nonaktif');
+        });
+
+        document.getElementById('btnRepeat').addEventListener('click', function () {
+            playerState.isRepeat = !playerState.isRepeat;
+            this.classList.toggle('text-sky-400', playerState.isRepeat);
+            this.classList.toggle('text-slate-400', !playerState.isRepeat);
+            showToast(playerState.isRepeat ? 'Repeat lagu aktif' : 'Repeat nonaktif');
+        });
+
+        const seekBar = document.getElementById('seekBar');
+        seekBar.addEventListener('input', () => {
+            if (isFinite(audio.duration) && audio.duration > 0) {
+                audio.currentTime = (seekBar.value / 100) * audio.duration;
+            }
+        });
+
+        const volumeBar = document.getElementById('volumeBar');
+        audio.volume = parseFloat(volumeBar.value);
+        volumeBar.addEventListener('input', () => {
+            audio.volume = parseFloat(volumeBar.value);
+            audio.muted = audio.volume === 0;
+            updateMuteIcon();
+        });
+
+        document.getElementById('btnMute').addEventListener('click', () => {
+            audio.muted = !audio.muted;
+            updateMuteIcon();
+        });
+
+        function updateMuteIcon() {
+            const muted = audio.muted || audio.volume === 0;
+            document.getElementById('iconVolOn').classList.toggle('hidden', muted);
+            document.getElementById('iconVolOff').classList.toggle('hidden', !muted);
+        }
+
+        audio.addEventListener('timeupdate', () => {
+            if (isFinite(audio.duration) && audio.duration > 0) {
+                seekBar.value = (audio.currentTime / audio.duration) * 100;
+                document.getElementById('timeCurrent').textContent = formatTime(audio.currentTime);
+                document.getElementById('timeTotal').textContent = formatTime(audio.duration);
+            }
+        });
+
+        audio.addEventListener('loadedmetadata', () => {
+            if (isFinite(audio.duration)) {
+                document.getElementById('timeTotal').textContent = formatTime(audio.duration);
+            }
+        });
+
+        audio.addEventListener('ended', () => {
+            if (playerState.isRepeat) {
+                audio.currentTime = 0;
+                playAudio();
+            } else {
+                nextTrack();
+            }
+        });
+
+        // =========================================================================
+        // GALLERY + LIGHTBOX
+        // =========================================================================
+        let galleryItems = [];
+        let lbIndex = 0;
+
+        function renderGallery(galleryConfig) {
+            const g = galleryConfig || {};
+            document.getElementById('galleryTitle').textContent = g.title || 'Gallery';
+            document.getElementById('gallerySubtitle').textContent = g.subtitle || 'Highlight foto dari Facebook Page';
+            document.getElementById('galleryFbLink').href = g.facebookPageUrl || '#';
+
+            galleryItems = Array.isArray(g.items) ? g.items.filter(item => item.imageUrl) : [];
+            const grid = document.getElementById('galleryGrid');
+
+            if (!galleryItems.length) {
+                grid.innerHTML = `
+                    <div class="col-span-full py-12 rounded-2xl border border-dashed border-white/10 text-center">
+                        <p class="text-sm text-slate-400">Belum ada foto di Gallery.</p>
+                        <a href="./admin/" class="inline-block mt-2 text-xs font-medium text-sky-400 hover:underline">Tambah foto dari Admin Panel →</a>
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = galleryItems.map((item, idx) => {
+                const spanCls = item.featured ? 'col-span-2 row-span-2' : 'col-span-1 row-span-1';
+                return `
+                    <button type="button" onclick="openLightbox(${idx})"
+                            class="${spanCls} group relative rounded-2xl overflow-hidden bg-canvas border border-white/[0.07] hover:border-sky-400/40 text-left transition-all focus:outline-none">
+                        <img src="${esc(item.imageUrl)}" alt="${esc(item.caption || 'Gallery photo')}" loading="lazy"
+                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                             onerror="this.src='https://placehold.co/600x400/0f1420/475569?text=Image+Error'">
+                        <div class="absolute inset-0 bg-gradient-to-t from-canvas/90 via-canvas/15 to-transparent opacity-80 group-hover:opacity-95 transition-opacity"></div>
+                        <div class="absolute top-2.5 right-2.5 w-8 h-8 rounded-full bg-canvas/70 backdrop-blur border border-white/10 text-white/80 flex items-center justify-center opacity-0 group-hover:opacity-100 transition">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"/>
+                            </svg>
+                        </div>
+                        <div class="absolute bottom-0 inset-x-0 p-3.5">
+                            <p class="text-xs sm:text-sm font-medium text-white line-clamp-2 leading-snug">${esc(item.caption || '')}</p>
+                            ${item.date ? `<p class="text-[11px] text-slate-400 mt-1">${esc(item.date)}</p>` : ''}
+                        </div>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function openLightbox(idx) {
+            if (!galleryItems.length) return;
+            lbIndex = (idx + galleryItems.length) % galleryItems.length;
+            const item = galleryItems[lbIndex];
+
+            document.getElementById('lbImage').src = item.imageUrl;
+            document.getElementById('lbImage').alt = item.caption || 'Gallery';
+            document.getElementById('lbCaption').textContent = item.caption || 'Foto Gallery';
+            document.getElementById('lbDate').textContent = item.date || '';
+
+            const postLink = document.getElementById('lbPostLink');
+            if (item.postUrl) {
+                postLink.href = item.postUrl;
+                postLink.classList.remove('hidden');
+                postLink.classList.add('inline-flex');
+            } else {
+                postLink.classList.add('hidden');
+                postLink.classList.remove('inline-flex');
+            }
+
+            const modal = document.getElementById('lightboxModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox() {
+            const modal = document.getElementById('lightboxModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        document.getElementById('lbClose').addEventListener('click', closeLightbox);
+        document.getElementById('lbPrev').addEventListener('click', () => openLightbox(lbIndex - 1));
+        document.getElementById('lbNext').addEventListener('click', () => openLightbox(lbIndex + 1));
+        document.getElementById('lightboxModal').addEventListener('click', (e) => {
+            if (e.target.id === 'lightboxModal') closeLightbox();
+        });
+        document.addEventListener('keydown', (e) => {
+            const modal = document.getElementById('lightboxModal');
+            if (modal.classList.contains('hidden')) return;
+            if (e.key === 'Escape') closeLightbox();
+            if (e.key === 'ArrowLeft') openLightbox(lbIndex - 1);
+            if (e.key === 'ArrowRight') openLightbox(lbIndex + 1);
+        });
+
+        // =========================================================================
+        // BOOTSTRAP APP (FETCH DATA.JSON OR PREVIEW DRAFT)
+        // =========================================================================
+        async function boot() {
+            let siteData = DEFAULT_DATA;
+            const params = new URLSearchParams(window.location.search);
+
+            if (params.get('preview') === '1') {
+                const draft = localStorage.getItem('iniioinkk_admin_draft');
+                if (draft) {
+                    try {
+                        siteData = JSON.parse(draft);
+                        document.getElementById('previewBanner').classList.remove('hidden');
+                    } catch {}
+                }
+            } else {
+                try {
+                    const res = await fetch(`./data.json?t=${Date.now()}`);
+                    if (res.ok) {
+                        siteData = await res.json();
+                    }
+                } catch {
+                    // Fallback to DEFAULT_DATA when opened directly via file://
+                }
+            }
+
+            renderProfile(siteData);
+            renderSocials(siteData);
+            initYouTube(siteData.youtube);
+            initMusicPlayer(siteData.music);
+            renderGallery(siteData.gallery);
+        }
+
+        window.addEventListener('DOMContentLoaded', boot);
     </script>
 </body>
 </html>
