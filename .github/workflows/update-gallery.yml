@@ -1,0 +1,121 @@
+name: Optimize & Update Gallery
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'gallery/**'
+      - '!gallery/manifest.json'
+      - '!gallery/optimized/**'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  optimize-gallery:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Pillow for fast WebP compression
+        run: python3 -m pip install --quiet Pillow
+
+      - name: Compress photos to lightweight WebP & build manifest
+        run: |
+          python3 - << 'EOF'
+          import os
+          import re
+          import json
+          import shutil
+          from urllib.parse import quote
+          from PIL import Image, ImageOps
+
+          GALLERY_DIR = "gallery"
+          OPT_DIR = os.path.join(GALLERY_DIR, "optimized")
+          THUMB_DIR = os.path.join(OPT_DIR, "thumb")
+          FULL_DIR = os.path.join(OPT_DIR, "full")
+
+          EXTS = {".jpg", ".jpeg", ".png", ".webp", ".gif", ".avif"}
+
+          # Bersihkan hasil lama agar sinkron jika ada foto yang dihapus user
+          if os.path.exists(OPT_DIR):
+              shutil.rmtree(OPT_DIR)
+          os.makedirs(THUMB_DIR, exist_ok=True)
+          os.makedirs(FULL_DIR, exist_ok=True)
+
+          files = [
+              f for f in os.listdir(GALLERY_DIR)
+              if os.path.isfile(os.path.join(GALLERY_DIR, f))
+              and os.path.splitext(f)[1].lower() in EXTS
+          ]
+          # Urutkan terbaru / alfabet terbalik dengan natural numeric sort
+          files.sort(key=lambda s: [int(t) if t.isdigit() else t.lower() for t in re.split(r'(\d+)', s)], reverse=True)
+
+          manifest = []
+          for idx, filename in enumerate(files):
+              src_path = os.path.join(GALLERY_DIR, filename)
+              stem, ext = os.path.splitext(filename)
+              safe_base = f"{idx+1:03d}-{re.sub(r'[^a-zA-Z0-9_-]+', '-', stem).strip('-').lower() or 'photo'}"
+
+              caption = re.sub(r'[-_]+', ' ', stem)
+              caption = re.sub(r'\s+', ' ', caption).strip().title() or "Gallery Photo"
+
+              try:
+                  with Image.open(src_path) as img:
+                      is_animated = getattr(img, "is_animated", False) and getattr(img, "n_frames", 1) > 1
+                      if is_animated:
+                          # Pertahankan animasi GIF asli
+                          thumb_url = f"./gallery/{quote(filename)}"
+                          full_url = thumb_url
+                      else:
+                          img = ImageOps.exif_transpose(img)
+                          if img.mode not in ("RGB", "RGBA"):
+                              img = img.convert("RGB")
+
+                          # 1. Versi Thumbnail Ringan untuk Bento Grid (max 720px, ~25-60KB)
+                          thumb_img = img.copy()
+                          thumb_img.thumbnail((720, 720), Image.Resampling.LANCZOS)
+                          thumb_name = f"{safe_base}.webp"
+                          thumb_img.save(os.path.join(THUMB_DIR, thumb_name), "WEBP", quality=78, method=6)
+
+                          # 2. Versi Full Terkompres untuk Lightbox (max 1600px, ~90-180KB)
+                          full_img = img.copy()
+                          full_img.thumbnail((1600, 1600), Image.Resampling.LANCZOS)
+                          full_name = f"{safe_base}.webp"
+                          full_img.save(os.path.join(FULL_DIR, full_name), "WEBP", quality=82, method=6)
+
+                          thumb_url = f"./gallery/optimized/thumb/{quote(thumb_name)}"
+                          full_url = f"./gallery/optimized/full/{quote(full_name)}"
+              except Exception as e:
+                  print(f"Skip compress {filename}: {e}")
+                  thumb_url = f"./gallery/{quote(filename)}"
+                  full_url = thumb_url
+
+              manifest.append({
+                  "id": f"auto-{idx+1}",
+                  "thumbUrl": thumb_url,
+                  "imageUrl": full_url,
+                  "caption": caption,
+                  "date": "Gallery",
+                  "featured": idx == 0
+              })
+
+          with open(os.path.join(GALLERY_DIR, "manifest.json"), "w", encoding="utf-8") as f:
+              json.dump(manifest, f, indent=2, ensure_ascii=False)
+              f.write("\n")
+
+          print(f"Optimized {len(manifest)} gallery photos.")
+          EOF
+
+      - name: Commit optimized images & manifest
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add gallery/manifest.json gallery/optimized
+          if ! git diff --cached --quiet; then
+            git commit -m "Auto-optimize gallery photos (WebP) [skip ci]"
+            git push
+          fi

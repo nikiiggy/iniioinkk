@@ -176,12 +176,6 @@
 
     <div class="ambient-glow"></div>
 
-    <!-- Preview Mode Banner (only shown when opened via ?preview=1 from Admin) -->
-    <div id="previewBanner" class="hidden relative z-40 bg-sky-500/15 border-b border-sky-400/30 text-sky-200 text-xs font-medium py-2 px-4 text-center">
-        Mode Preview Draft Admin — Perubahan belum dipublish ke GitHub.
-        <a href="./admin/" class="underline font-semibold ml-2 hover:text-white">Kembali ke Admin</a>
-    </div>
-
     <!-- Top Minimal Sticky Navbar -->
     <header class="sticky top-0 z-30 border-b border-white/[0.06] bg-canvas/80 backdrop-blur-xl">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
@@ -202,17 +196,9 @@
 
             <div class="flex items-center gap-2 shrink-0">
                 <a id="navFbBtn" href="https://www.facebook.com/iniioinkk" target="_blank" rel="noopener noreferrer"
-                   class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.08] text-xs font-medium text-slate-200 transition">
+                   class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/[0.04] hover:bg-blue-500/15 border border-white/[0.08] hover:border-blue-400/35 text-xs font-medium text-slate-200 hover:text-blue-200 transition">
                     <svg class="w-3.5 h-3.5 text-sky-400" fill="currentColor" viewBox="0 0 24 24"><path d="M22.675 0h-21.35C.597 0 0 .597 0 1.326v21.348C0 23.403.597 24 1.326 24H12.82v-9.294H9.692v-3.622h3.128V8.413c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12V24h6.116c.73 0 1.323-.597 1.323-1.326V1.326C24 .597 23.403 0 22.675 0z"/></svg>
-                    <span>Facebook</span>
-                </a>
-                <a href="./admin/" title="Admin Dashboard"
-                   class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/[0.04] hover:bg-sky-500/15 border border-white/[0.08] hover:border-sky-400/35 text-xs font-medium text-slate-300 hover:text-sky-300 transition">
-                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
-                    </svg>
-                    <span>Admin</span>
+                    <span>Facebook Page</span>
                 </a>
             </div>
         </div>
@@ -462,7 +448,6 @@
             <p id="footerBrand" class="font-medium text-slate-400">Oink Gaming • @iniioinkk</p>
             <div class="flex items-center gap-4">
                 <span>© <span id="footerYear">2026</span> All Rights Reserved</span>
-                <a href="./admin/" class="text-slate-400 hover:text-sky-400 transition">Admin Panel</a>
             </div>
         </div>
     </footer>
@@ -841,7 +826,7 @@
                 loadTrack(0, false);
             } else {
                 document.getElementById('nowPlayingTitle').textContent = 'Playlist masih kosong';
-                document.getElementById('nowPlayingArtist').textContent = 'Tambah lagu Catbox.moe di Admin';
+                document.getElementById('nowPlayingArtist').textContent = 'Tambah link catbox.moe di data.json';
             }
         }
 
@@ -865,7 +850,7 @@
                 audio.removeAttribute('src');
                 setPlayingUI(false);
                 if (autoPlay) {
-                    showToast('Link audio Catbox.moe belum diisi. Tambahkan di halaman Admin!');
+                    showToast('Link audio Catbox.moe belum diisi. Tambahkan di data.json!');
                 }
             }
             renderPlaylistQueue();
@@ -885,7 +870,7 @@
         function playAudio() {
             const track = playerState.tracks[playerState.currentIndex];
             if (!track || !track.url || !track.url.trim()) {
-                showToast('Tambahkan link audio dari catbox.moe di halaman Admin!');
+                showToast('Tambahkan link audio dari catbox.moe di file data.json!');
                 return;
             }
             if (!audio.src) {
@@ -1030,25 +1015,97 @@
         });
 
         // =========================================================================
-        // GALLERY + LIGHTBOX
+        // AUTO GALLERY (BACA OTOMATIS FOLDER gallery/ DI GITHUB) + LIGHTBOX
         // =========================================================================
+        const GITHUB_GALLERY_REPO = 'nikiiggy/iniioinkk';
+        const GITHUB_GALLERY_PATH = 'gallery';
         let galleryItems = [];
         let lbIndex = 0;
 
-        function renderGallery(galleryConfig) {
+        function formatFilenameToCaption(filename) {
+            return String(filename || '')
+                .replace(/\.[^/.]+$/, '')
+                .replace(/[-_]+/g, ' ')
+                .replace(/\s+/g, ' ')
+                .trim()
+                .replace(/\b\w/g, c => c.toUpperCase()) || 'Gallery Photo';
+        }
+
+        async function loadAutoGalleryItems(fbPageUrl) {
+            // 1. Prioritas utama: baca gallery/manifest.json (otomatis dibuat oleh GitHub Action, 0 rate-limit)
+            try {
+                const res = await fetch(`./gallery/manifest.json?t=${Date.now()}`);
+                if (res.ok) {
+                    const manifest = await res.json();
+                    if (Array.isArray(manifest) && manifest.length > 0) {
+                        return manifest.map((item, idx) => ({
+                            ...item,
+                            postUrl: item.postUrl || fbPageUrl,
+                            featured: item.featured ?? (idx === 0)
+                        }));
+                    }
+                }
+            } catch {}
+
+            // 2. Fallback otomatis: baca isi folder gallery/ langsung lewat GitHub Public API (tanpa token)
+            const cacheKey = 'iniioinkk_gh_gallery_cache';
+            try {
+                const cached = sessionStorage.getItem(cacheKey);
+                if (cached) {
+                    const parsed = JSON.parse(cached);
+                    if (Date.now() - parsed.ts < 5 * 60 * 1000 && Array.isArray(parsed.items) && parsed.items.length > 0) {
+                        return parsed.items;
+                    }
+                }
+            } catch {}
+
+            try {
+                const apiRes = await fetch(`https://api.github.com/repos/${GITHUB_GALLERY_REPO}/contents/${GITHUB_GALLERY_PATH}`);
+                if (apiRes.ok) {
+                    const files = await apiRes.json();
+                    if (Array.isArray(files)) {
+                        const imgRegex = /\.(jpe?g|png|webp|gif|avif)$/i;
+                        const items = files
+                            .filter(f => f.type === 'file' && imgRegex.test(f.name))
+                            .sort((a, b) => b.name.localeCompare(a.name, undefined, { numeric: true }))
+                            .map((f, idx) => ({
+                                id: `gh-${idx + 1}`,
+                                imageUrl: f.download_url || `./gallery/${encodeURIComponent(f.name)}`,
+                                caption: formatFilenameToCaption(f.name),
+                                date: 'Gallery',
+                                postUrl: fbPageUrl,
+                                featured: idx === 0
+                            }));
+                        if (items.length > 0) {
+                            try { sessionStorage.setItem(cacheKey, JSON.stringify({ ts: Date.now(), items })); } catch {}
+                            return items;
+                        }
+                    }
+                }
+            } catch {}
+
+            return [];
+        }
+
+        async function renderGallery(galleryConfig) {
             const g = galleryConfig || {};
+            const fbUrl = g.facebookPageUrl || '#';
             document.getElementById('galleryTitle').textContent = g.title || 'Gallery';
             document.getElementById('gallerySubtitle').textContent = g.subtitle || 'Highlight foto dari Facebook Page';
-            document.getElementById('galleryFbLink').href = g.facebookPageUrl || '#';
+            document.getElementById('galleryFbLink').href = fbUrl;
 
-            galleryItems = Array.isArray(g.items) ? g.items.filter(item => item.imageUrl) : [];
+            // Gabungkan foto otomatis dari folder gallery/ (jika ada), atau pakai fallback dari data.json
+            const autoItems = await loadAutoGalleryItems(fbUrl);
+            const fallbackItems = Array.isArray(g.items) ? g.items.filter(item => item.imageUrl) : [];
+            galleryItems = autoItems.length > 0 ? autoItems : fallbackItems;
+
             const grid = document.getElementById('galleryGrid');
 
             if (!galleryItems.length) {
                 grid.innerHTML = `
                     <div class="col-span-full py-12 rounded-2xl border border-dashed border-white/10 text-center">
-                        <p class="text-sm text-slate-400">Belum ada foto di Gallery.</p>
-                        <a href="./admin/" class="inline-block mt-2 text-xs font-medium text-sky-400 hover:underline">Tambah foto dari Admin Panel →</a>
+                        <p class="text-sm text-slate-400">Belum ada foto di folder <code class="text-sky-400">gallery/</code>.</p>
+                        <p class="mt-1 text-xs text-slate-500">Upload banyak foto sekaligus ke folder gallery/ di GitHub agar otomatis tampil di sini.</p>
                     </div>
                 `;
                 return;
@@ -1056,10 +1113,11 @@
 
             grid.innerHTML = galleryItems.map((item, idx) => {
                 const spanCls = item.featured ? 'col-span-2 row-span-2' : 'col-span-1 row-span-1';
+                const gridSrc = item.thumbUrl || item.imageUrl;
                 return `
                     <button type="button" onclick="openLightbox(${idx})"
                             class="${spanCls} group relative rounded-2xl overflow-hidden bg-canvas border border-white/[0.07] hover:border-sky-400/40 text-left transition-all focus:outline-none">
-                        <img src="${esc(item.imageUrl)}" alt="${esc(item.caption || 'Gallery photo')}" loading="lazy"
+                        <img src="${esc(gridSrc)}" alt="${esc(item.caption || 'Gallery photo')}" loading="lazy" decoding="async"
                              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                              onerror="this.src='https://placehold.co/600x400/0f1420/475569?text=Image+Error'">
                         <div class="absolute inset-0 bg-gradient-to-t from-canvas/90 via-canvas/15 to-transparent opacity-80 group-hover:opacity-95 transition-opacity"></div>
@@ -1125,29 +1183,17 @@
         });
 
         // =========================================================================
-        // BOOTSTRAP APP (FETCH DATA.JSON OR PREVIEW DRAFT)
+        // BOOTSTRAP APP (STATIC DATA.JSON + AUTO GALLERY)
         // =========================================================================
         async function boot() {
             let siteData = DEFAULT_DATA;
-            const params = new URLSearchParams(window.location.search);
-
-            if (params.get('preview') === '1') {
-                const draft = localStorage.getItem('iniioinkk_admin_draft');
-                if (draft) {
-                    try {
-                        siteData = JSON.parse(draft);
-                        document.getElementById('previewBanner').classList.remove('hidden');
-                    } catch {}
+            try {
+                const res = await fetch(`./data.json?t=${Date.now()}`);
+                if (res.ok) {
+                    siteData = await res.json();
                 }
-            } else {
-                try {
-                    const res = await fetch(`./data.json?t=${Date.now()}`);
-                    if (res.ok) {
-                        siteData = await res.json();
-                    }
-                } catch {
-                    // Fallback to DEFAULT_DATA when opened directly via file://
-                }
+            } catch {
+                // Fallback to DEFAULT_DATA when opened directly via file://
             }
 
             renderProfile(siteData);
